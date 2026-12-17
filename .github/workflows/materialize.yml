@@ -1,0 +1,64 @@
+name: materialize-site
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/materialize.yml'
+  workflow_dispatch:
+    inputs:
+      zip_url:
+        description: 'URL of the site zip'
+        required: false
+        default: ''
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and commit in batches
+        env:
+          ZIP_URL: ${{ inputs.zip_url }}
+        run: |
+          set -euo pipefail
+          if [ -f index.html ] && [ -f assets/hero-corridor.jpg ]; then echo "already uploaded"; exit 0; fi
+          URL="${ZIP_URL:-[[file-download-link-XFR6]]}"
+          curl -fsSL --retry 3 -o /tmp/site.zip "$URL"
+          rm -rf /tmp/site && mkdir -p /tmp/site && unzip -q /tmp/site.zip -d /tmp/site
+          SRC=/tmp/site/ajlan-clone
+          test -f "$SRC/index.html"
+          git config user.name "tareqaa555-beep"
+          git config user.email "tareqaa555-beep@users.noreply.github.com"
+          commit() {
+            msg="$1"; shift
+            for f in "$@"; do mkdir -p "$(dirname "$f")"; cp "$SRC/$f" "$f"; done
+            git add -- "$@"
+            git commit -m "$msg"
+            git push origin HEAD:main
+            echo "committed: $msg"
+          }
+          commit "feat: index.html" index.html
+          commit "feat: css/main.css" css/main.css
+          commit "feat: css/sections.css" css/sections.css
+          commit "feat: css/runtime.css" css/runtime.css
+          commit "feat: css/custom.css and js/main.js" css/custom.css js/main.js
+          commit "assets: carbon-fibre, cover, favicon-192" assets/carbon-fibre.png assets/cover.jpg assets/favicon-192.png
+          commit "assets: logo, surgery-offers, independence-day" assets/logo.png assets/surgery-offers.jpg assets/independence-day.jpg
+          commit "assets: orthopedics, ct-scan" assets/orthopedics.jpg assets/ct-scan.jpg
+          commit "assets: laboratory, internal-cardiology" assets/laboratory.jpg assets/internal-cardiology.jpg
+          commit "assets: pediatrics-offers, departments" assets/pediatrics-offers.jpg assets/departments.jpg
+          commit "assets: pediatrics, hero-corridor" assets/pediatrics.jpg assets/hero-corridor.jpg
+      - name: Verify sizes against source
+        run: |
+          set -e
+          SRC=/tmp/site/ajlan-clone
+          fail=0
+          while IFS= read -r f; do
+            a=$(stat -c %s "$SRC/$f"); b=$(stat -c %s "$GITHUB_WORKSPACE/$f")
+            if [ "$a" = "$b" ]; then echo "OK $f $a"; else echo "MISMATCH $f local=$a repo=$b"; fail=1; fi
+          done < <(cd "$SRC" && find . -type f | sed 's|^\./||' | sort)
+          exit $fail
