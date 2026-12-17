@@ -9,7 +9,7 @@ on:
       zip_url:
         description: 'URL of the site zip'
         required: false
-        default: ''
+        default: '[[file-download-link-5C8S]]'
 jobs:
   upload:
     runs-on: ubuntu-latest
@@ -22,12 +22,16 @@ jobs:
           fetch-depth: 0
       - name: Download and commit in batches
         env:
-          ZIP_URL: ${{ inputs.zip_url }}
+          ZIP_URL: ${{ inputs.zip_url || '[[file-download-link-5C8S]]' }}
         run: |
           set -euo pipefail
           if [ -f index.html ] && [ -f assets/hero-corridor.jpg ]; then echo "already uploaded"; exit 0; fi
-          URL="${ZIP_URL:-[[file-download-link-XFR6]]}"
-          curl -fsSL --retry 3 -o /tmp/site.zip "$URL"
+          URL="$ZIP_URL"
+          case "$URL" in
+            http://*|https://*) ;;
+            *) echo "invalid zip_url"; exit 1 ;;
+          esac
+          curl -fsSL -L --retry 3 -o /tmp/site.zip "$URL"
           rm -rf /tmp/site && mkdir -p /tmp/site && unzip -q /tmp/site.zip -d /tmp/site
           SRC=/tmp/site/ajlan-clone
           test -f "$SRC/index.html"
@@ -52,10 +56,6 @@ jobs:
           commit "assets: laboratory, internal-cardiology" assets/laboratory.jpg assets/internal-cardiology.jpg
           commit "assets: pediatrics-offers, departments" assets/pediatrics-offers.jpg assets/departments.jpg
           commit "assets: pediatrics, hero-corridor" assets/pediatrics.jpg assets/hero-corridor.jpg
-      - name: Verify sizes against source
-        run: |
-          set -e
-          SRC=/tmp/site/ajlan-clone
           fail=0
           while IFS= read -r f; do
             a=$(stat -c %s "$SRC/$f"); b=$(stat -c %s "$GITHUB_WORKSPACE/$f")
