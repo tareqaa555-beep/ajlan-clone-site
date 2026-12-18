@@ -1,0 +1,60 @@
+name: materialize-site
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/materialize.yml'
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and replace repo content
+        run: |
+          set -euo pipefail
+          URL="https://github.com/tareqaa555-beep/ajlan-clone-site/releases/download/v6/ajlan-index-site.zip"
+          curl -fsSL -L --retry 5 --retry-delay 3 -o /tmp/site.zip "$URL"
+          echo "1437f1e3f95f96a914e719f0b66ab1fc39d6eeba5bb62ae936b0f90f5551b835  /tmp/site.zip" | sha256sum -c -
+          unzip -tq /tmp/site.zip
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -q -o /tmp/site.zip -d /tmp/site
+          SRC=/tmp/site
+          test -f "$SRC/index.html"
+          test -f "$SRC/blood.html"
+          rm -rf /tmp/new && mkdir -p /tmp/new
+          cp -r "$SRC/." /tmp/new/
+          git config user.name "tareqaa555-beep"
+          git config user.email "tareqaa555-beep@users.noreply.github.com"
+          git ls-files -z | grep -zvE '^(\.github/|README\.md$)' | xargs -0 -r git rm -q -f --ignore-unmatch --
+          rm -rf css js assets
+          cp -r /tmp/new/. ./
+          git add -A
+          git commit -m "fix: hero slider uses original taiba layout full width" || echo "nothing to commit"
+          git push origin HEAD:main
+          echo "pushed"
+      - name: Verify live
+        run: |
+          set -euo pipefail
+          BASE="https://tareqaa555-beep.github.io/ajlan-clone-site"
+          ok=0
+          for attempt in $(seq 1 30); do
+            code=$(curl -s -o /tmp/home -w "%{http_code}" -L --max-time 20 "$BASE/" || echo 000)
+            if grep -q 'hero-slider-wrap' /tmp/home && [ "$code" = "200" ]; then ok=1; break; fi
+            sleep 10
+          done
+          if [ "$ok" != "1" ]; then echo "live verification failed"; exit 1; fi
+          echo "LIVE VERIFICATION PASSED"
+      - name: Remove one-off deploy workflow
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name "tareqaa555-beep"
+          git config user.email "tareqaa555-beep@users.noreply.github.com"
+          git rm -q .github/workflows/materialize.yml
+          git commit -m "chore: remove one-off deploy workflow" || true
+          git push origin HEAD:main || true
