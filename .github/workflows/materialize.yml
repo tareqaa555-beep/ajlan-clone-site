@@ -5,11 +5,6 @@ on:
     paths:
       - '.github/workflows/materialize.yml'
   workflow_dispatch:
-    inputs:
-      zip_url:
-        description: 'URL of the site zip'
-        required: false
-        default: '[[file-download-link-VKDA]]'
 jobs:
   upload:
     runs-on: ubuntu-latest
@@ -21,35 +16,42 @@ jobs:
           ref: main
           fetch-depth: 0
       - name: Download final site and replace repo content
-        env:
-          ZIP_URL: ${{ inputs.zip_url || '[[file-download-link-VKDA]]' }}
         run: |
           set -euo pipefail
-          URL="$ZIP_URL"
-          case "$URL" in
-            http://*|https://*) ;;
-            *) echo "invalid zip_url: $URL"; exit 1 ;;
-          esac
-          curl -fsSL -L --retry 3 -o /tmp/site.zip "$URL"
-          rm -rf /tmp/site && mkdir -p /tmp/site && unzip -q /tmp/site.zip -d /tmp/site
+          URL="https://tmpfiles.org/dl/1797564041.e424d4a1e1c85691/wHA2GUs6JjjM/ajlan-index-site.zip"
+          echo "Downloading: $URL"
+          curl -fsSL -L --retry 4 --retry-delay 3 -A "Mozilla/5.0" -o /tmp/site.zip "$URL"
+          ls -l /tmp/site.zip
+          file /tmp/site.zip || true
+          unzip -t /tmp/site.zip
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -q -o /tmp/site.zip -d /tmp/site
           SRC=/tmp/site
           if [ ! -f "$SRC/index.html" ]; then
             found=$(find /tmp/site -maxdepth 3 -name index.html | head -n 1)
             if [ -n "$found" ]; then SRC=$(dirname "$found"); else echo "index.html not found in zip"; find /tmp/site -maxdepth 3; exit 1; fi
           fi
+          echo "SOURCE DIR: $SRC"
+          find "$SRC" -maxdepth 2 | sort
           test -f "$SRC/index.html"
           test -f "$SRC/admin.html"
+          test -f "$SRC/manifest.json"
+          test -f "$SRC/icon-192.png"
+          test -f "$SRC/icon-512.png"
           test -d "$SRC/assets"
           rm -rf /tmp/new && mkdir -p /tmp/new/assets
-          cp "$SRC/index.html" /tmp/new/index.html
-          cp "$SRC/admin.html" /tmp/new/admin.html
+          for f in "$SRC"/*; do
+            if [ -f "$f" ]; then cp "$f" /tmp/new/; fi
+          done
           cp -r "$SRC/assets/." /tmp/new/assets/
           git config user.name "tareqaa555-beep"
           git config user.email "tareqaa555-beep@users.noreply.github.com"
+          git rm -r -q -f --ignore-unmatch css js assets linktest.txt
           rm -rf css js assets linktest.txt
-          cp /tmp/new/index.html index.html
-          cp /tmp/new/admin.html admin.html
-          mkdir -p assets && cp -r /tmp/new/assets/. assets/
+          for f in /tmp/new/*; do
+            b=$(basename "$f")
+            if [ -d "$f" ]; then rm -rf "$b" && cp -r "$f" "$b"; else cp "$f" "$b"; fi
+          done
           git add -A
           git commit -m "feat: final hospital site (index.html, admin.html, assets)"
           git push origin HEAD:main
@@ -61,9 +63,11 @@ jobs:
             if [ "$a" = "$b" ]; then echo "OK $f"; else echo "MISMATCH $f"; fail=1; fi
           done < <(cd /tmp/new && find . -type f | sed 's|^\./||' | sort)
           echo "--- checks ---"
-          grep -q "مستشفى الدكتور عبدالوهاب عجلان" index.html && echo "OK title" || { echo "MISSING title"; fail=1; }
-          grep -q "طوارئ" index.html && echo "OK emergency" || { echo "MISSING emergency"; fail=1; }
+          grep -q "رعاية صحية بمستوى عالمي" index.html && echo "OK title" || { echo "MISSING title"; fail=1; }
+          grep -q "بوابة المريض" index.html && echo "OK portal" || { echo "MISSING portal"; fail=1; }
           test -f admin.html && echo "OK admin.html" || fail=1
+          test -f manifest.json && echo "OK manifest.json" || fail=1
+          test -f assets/hero-corridor.jpg && echo "OK hero image" || fail=1
           test ! -d css && echo "OK css removed" || fail=1
           test ! -d js && echo "OK js removed" || fail=1
           echo "--- repo tree ---"
