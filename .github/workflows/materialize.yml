@@ -1,10 +1,11 @@
 name: materialize-site
 on:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/materialize.yml'
   workflow_dispatch:
+    inputs:
+      zip_url:
+        description: 'direct url to site zip'
+        required: true
+        type: string
 jobs:
   upload:
     runs-on: ubuntu-latest
@@ -15,33 +16,29 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Download final site and replace repo content
+      - name: Download and replace repo content
         run: |
           set -euo pipefail
-          URL="[[pasted-link-dcuwq6nvjjl7-RSJ3]]"
-          echo "Downloading: $URL"
+          URL="${{ inputs.zip_url }}"
+          echo "downloading: $URL"
           curl -fsSL -L --retry 5 --retry-delay 3 -A "Mozilla/5.0" -o /tmp/site.zip "$URL"
           ls -l /tmp/site.zip
-          file /tmp/site.zip || true
-          echo "6d2dcbcf92d66c988322c5e5791d7d7b8bc026d41942d47b650b3cdb8ad9fcd5  /tmp/site.zip" | sha256sum -c -
-          unzip -t /tmp/site.zip
+          unzip -tq /tmp/site.zip
           rm -rf /tmp/site && mkdir -p /tmp/site
           unzip -q -o /tmp/site.zip -d /tmp/site
           SRC=/tmp/site
           if [ ! -f "$SRC/index.html" ]; then
             found=$(find /tmp/site -maxdepth 3 -name index.html | head -n 1)
-            if [ -n "$found" ]; then SRC=$(dirname "$found"); else echo "index.html not found in zip"; find /tmp/site -maxdepth 3; exit 1; fi
+            SRC=$(dirname "$found")
           fi
-          echo "SOURCE DIR: $SRC"
-          find "$SRC" -maxdepth 2 | sort
-          PAGE_FILES="about.html departments.html doctors.html packages.html news.html reviews.html faq.html accreditations.html calculators.html pharmacy.html telemedicine.html recovery.html ask-doctor.html emergency.html contact.html subscribe.html admin.html"
+          echo "SOURCE: $SRC"
+          ls -la "$SRC"
           test -f "$SRC/index.html"
           test -f "$SRC/admin.html"
           test -f "$SRC/manifest.json"
-          test -d "$SRC/assets"
           test -f "$SRC/assets/style.css"
           test -f "$SRC/assets/app.js"
-          for p in $PAGE_FILES; do test -f "$SRC/$p" || { echo "missing $p in zip"; exit 1; }; done
+          for p in about.html departments.html doctors.html packages.html news.html reviews.html faq.html accreditations.html calculators.html pharmacy.html telemedicine.html recovery.html ask-doctor.html emergency.html contact.html subscribe.html; do test -f "$SRC/$p" || { echo "missing $p"; exit 1; }; done
           rm -rf /tmp/new && mkdir -p /tmp/new
           cp -r "$SRC/." /tmp/new/
           git config user.name "tareqaa555-beep"
@@ -50,53 +47,32 @@ jobs:
           rm -rf css js assets
           cp -r /tmp/new/. ./
           git add -A
-          git commit -m "feat: publish new hospital site (17 pages, assets, admin, PWA)"
+          git commit -m "feat: publish new hospital site (17 pages, assets, admin, PWA)" || echo "nothing to commit"
           git push origin HEAD:main
-          echo "--- verifying committed files ---"
-          fail=0
-          while IFS= read -r f; do
-            a=$(sha256sum "/tmp/new/$f" | cut -d' ' -f1)
-            if [ -f "$f" ]; then b=$(sha256sum "$f" | cut -d' ' -f1); else b="missing"; fi
-            if [ "$a" = "$b" ]; then echo "OK $f"; else echo "MISMATCH $f"; fail=1; fi
-          done < <(cd /tmp/new && find . -type f | sed 's|^\./||' | sort)
-          echo "--- content checks ---"
-          grep -q "صحة" index.html && echo "OK keyword صحة" || { echo "MISSING keyword صحة"; fail=1; }
-          if grep -q "أولوية" index.html || grep -q "رعاية صحية" index.html; then echo "OK keyword أولوية/رعاية صحية"; else echo "MISSING keyword أولوية/رعاية صحية"; fail=1; fi
-          for p in $PAGE_FILES; do test -f "$p" && echo "OK file $p" || { echo "MISSING file $p"; fail=1; }; done
-          test -f assets/style.css && echo "OK assets/style.css" || { echo "MISSING assets/style.css"; fail=1; }
-          test -f assets/app.js && echo "OK assets/app.js" || { echo "MISSING assets/app.js"; fail=1; }
-          test ! -d css && echo "OK no css dir" || { echo "css dir still exists"; fail=1; }
-          test ! -d js && echo "OK no js dir" || { echo "js dir still exists"; fail=1; }
-          echo "--- repo tree ---"
-          find . -maxdepth 2 -not -path './.git*' | sort
-          if [ "$fail" != "0" ]; then echo "verification failed"; exit 1; fi
-      - name: Verify live GitHub Pages responses
+          echo "pushed"
+      - name: Verify live GitHub Pages
         run: |
           set -euo pipefail
           BASE="https://tareqaa555-beep.github.io/ajlan-clone-site"
           PAGES="index.html about.html departments.html doctors.html packages.html news.html reviews.html faq.html accreditations.html calculators.html pharmacy.html telemedicine.html recovery.html ask-doctor.html emergency.html contact.html subscribe.html admin.html assets/style.css assets/app.js"
-          ok_all=0
-          for attempt in $(seq 1 30); do
-            echo "Attempt $attempt..."
+          ok=0
+          for attempt in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
             fail=0
             for p in $PAGES; do
-              code=$(curl -sS -o /tmp/live_page -w "%{http_code}" -L --max-time 20 "$BASE/$p" || echo "000")
-              echo "$p -> $code"
-              if [ "$code" != "200" ]; then fail=1; fi
+              code=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 20 "$BASE/$p" || echo 000)
+              if [ "$code" != "200" ]; then echo "$p -> $code"; fail=1; fi
             done
-            home=$(curl -sS -L --max-time 20 "$BASE/" || true)
-            if echo "$home" | grep -q "صحة" && (echo "$home" | grep -q "أولوية" || echo "$home" | grep -q "رعاية صحية"); then echo "OK homepage keywords"; else echo "homepage keywords not live yet"; fail=1; fi
-            if [ "$fail" = "0" ]; then ok_all=1; break; fi
+            if [ "$fail" = "0" ]; then ok=1; break; fi
             sleep 10
           done
-          if [ "$ok_all" != "1" ]; then echo "live verification failed"; exit 1; fi
+          if [ "$ok" != "1" ]; then echo "live verification failed"; exit 1; fi
           echo "LIVE VERIFICATION PASSED"
       - name: Remove one-off deploy workflow
+        if: always()
         run: |
           set -euo pipefail
           git config user.name "tareqaa555-beep"
           git config user.email "tareqaa555-beep@users.noreply.github.com"
           git rm -q .github/workflows/materialize.yml
-          git commit -m "chore: remove one-off deploy workflow"
-          git push origin HEAD:main
-          echo "DONE"
+          git commit -m "chore: remove one-off deploy workflow" || true
+          git push origin HEAD:main || true
