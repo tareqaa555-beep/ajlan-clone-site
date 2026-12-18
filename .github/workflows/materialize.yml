@@ -1,0 +1,59 @@
+name: materialize-site
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/materialize.yml'
+jobs:
+  upload:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Download and replace repo content
+        run: |
+          set -euo pipefail
+          URL="https://github.com/tareqaa555-beep/ajlan-clone-site/releases/download/v8/ajlan-index-site.zip"
+          curl -fsSL -L --retry 5 --retry-delay 3 -o /tmp/site.zip "$URL"
+          echo "b673a74065b2b1e7aad2dbe4775d42a8711da3a1379011f071b6f6fe6b9a8259  /tmp/site.zip" | sha256sum -c -
+          unzip -tq /tmp/site.zip
+          rm -rf /tmp/site && mkdir -p /tmp/site
+          unzip -q -o /tmp/site.zip -d /tmp/site
+          SRC=/tmp/site
+          test -f "$SRC/index.html"
+          rm -rf /tmp/new && mkdir -p /tmp/new
+          cp -r "$SRC/." /tmp/new/
+          git config user.name "tareqaa555-beep"
+          git config user.email "tareqaa555-beep@users.noreply.github.com"
+          git ls-files -z | grep -zvE '^(\.github/|README\.md$)' | xargs -0 -r git rm -q -f --ignore-unmatch --
+          rm -rf css js assets
+          cp -r /tmp/new/. ./
+          git add -A
+          git commit -m "fix: mobile menu scroll" || echo "nothing to commit"
+          git push origin HEAD:main
+          echo "pushed"
+      - name: Verify live
+        run: |
+          set -euo pipefail
+          BASE="https://tareqaa555-beep.github.io/ajlan-clone-site"
+          ok=0
+          for attempt in $(seq 1 30); do
+            code=$(curl -s -o /dev/null -w "%{http_code}" -L --max-time 20 "$BASE/" || echo 000)
+            if [ "$code" = "200" ]; then ok=1; break; fi
+            sleep 10
+          done
+          if [ "$ok" != "1" ]; then echo "live verification failed"; exit 1; fi
+          echo "LIVE VERIFICATION PASSED"
+      - name: Remove one-off deploy workflow
+        if: success()
+        run: |
+          set -euo pipefail
+          git config user.name "tareqaa555-beep"
+          git config user.email "tareqaa555-beep@users.noreply.github.com"
+          git rm -q .github/workflows/materialize.yml
+          git commit -m "chore: remove one-off deploy workflow" || true
+          git push origin HEAD:main || true
