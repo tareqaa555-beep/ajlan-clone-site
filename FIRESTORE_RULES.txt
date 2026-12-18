@@ -1,0 +1,106 @@
+==========================================================
+قواعد أمان Firestore المقترحة — موقع مستشفى د. عبدالوهاب عجلان
+المشروع: ajlan-977c4
+مكان اللصق: Firebase Console > Firestore Database > Rules
+ثم اضغط Publish.
+==========================================================
+
+خطوات التفعيل أول مرة (من لوحة Firebase):
+1) افتح مشروع ajlan-977c4 > Build > Firestore Database > Create database.
+2) اختر الموقع (Location) الأقرب لليمن، مثل me-central2 (الدوحة) أو europe-west.
+3) اختر "Production mode" (وضع الإنتاج) وليس Test mode
+   (وضع الاختبار يفتح كل شيء ثم ينتهي تلقائيًا بعد 30 يومًا).
+4) انسخ إحدى القاعدتين أدناه في تبويب Rules واضغط Publish.
+5) من Authentication > Settings > Authorized domains أضف النطاق:
+     tareqaa555-beep.github.io
+   (وللتجربة المحلية: localhost). هذا مطلوب ليعمل تسجيل الدخول وروابط
+   Firebase Auth، ولا يلزم لتشغيل الموقع الآن.
+6) إن قيّدت مفتاح API لاحقًا من Google Cloud Console (Credentials > API key >
+   Website restrictions) أضف له:
+     https://tareqaa555-beep.github.io/*
+     http://localhost/*
+7) لم نستخدم أي استعلامات مركبة، فلا حاجة إلى Composite Indexes.
+
+
+----------------------------------------------------------
+القسم (أ) — القواعد الموصى بها (بعد إضافة تسجيل الدخول للوحة التحكم)
+----------------------------------------------------------
+الفكرة: قراءة المحتوى العام متاحة للجميع، الحجوزات يقدر أي زائر ينشئها
+بحالة "جديد" فقط، وكل القراءة/التعديل الإداري يحتاج تسجيل دخول.
+تنبيه مهم: لوحة admin.html الحالية لا تحتوي على شاشة تسجيل دخول بعد،
+فلو نشرت هذه القاعدة الآن فستظهر رسالة «قواعد الأمان تمنع هذا الإجراء»
+عند الحفظ من اللوحة. استخدم القسم (ب) مؤقتًا حتى نضيف تسجيل الدخول،
+ثم ارجع إلى (أ).
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+
+    // الحجوزات: إنشاء للعامة (بحالة «جديد» + حقول أساسية فقط)، والإدارة للجميع المسجلين
+    match /bookings/{id} {
+      allow create: if request.resource.data.keys().hasAll(['name', 'phone'])
+                    && request.resource.data.name is string
+                    && request.resource.data.phone is string
+                    && request.resource.data.name.size() > 0
+                    && request.resource.data.name.size() <= 100
+                    && request.resource.data.phone.size() > 0
+                    && request.resource.data.phone.size() <= 30
+                    && (!('status' in request.resource.data) || request.resource.data.status == 'جديد');
+      allow read, update, delete: if signedIn();
+    }
+
+    // محتوى عام: قراءة للجميع، كتابة للمسجلين فقط
+    match /doctors/{id}  { allow read: if true; allow write: if signedIn(); }
+    match /diseases/{id} { allow read: if true; allow write: if signedIn(); }
+    match /packages/{id} { allow read: if true; allow write: if signedIn(); }
+    match /posts/{id}    { allow read: if true; allow write: if signedIn(); }
+    match /reviews/{id}  { allow read: if true; allow write: if signedIn(); }
+    match /settings/{id} { allow read: if true; allow write: if signedIn(); }
+    match /blood/{id}    { allow read: if true; allow write: if signedIn(); }
+
+    // بيانات المرضى والنتائج: خاصة بالإدارة فقط
+    match /patients/{id} { allow read, write: if signedIn(); }
+    match /results/{id}  { allow read, write: if signedIn(); }
+
+    // منع أي شيء آخر
+    match /{document=**} { allow read, write: if false; }
+  }
+}
+
+
+----------------------------------------------------------
+القسم (ب) — القواعد التجريبية الحالية (تعمل مع اللوحة فورًا بلا تسجيل دخول)
+----------------------------------------------------------
+تناسب نسخة العرض والبيانات التجريبية فقط. كلها بيانات وهمية.
+ممنوع إدخال بيانات مرضى حقيقية قبل تفعيل القسم (أ) مع تسجيل الدخول.
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if true;
+    }
+  }
+}
+
+
+----------------------------------------------------------
+بنية البيانات المستخدمة في الموقع واللوحة
+----------------------------------------------------------
+settings/hospital : وثيقة واحدة (name, phone, landline, address, whatsapp,
+                    extraPhones, toggles{...}, chatbot[{q,a}], ai{...},
+                    reviewMsg{enabled,text}, updatedAt)
+bookings/{id}     : name, phone, dept, date, status («جديد» / «مؤكد»),
+                    source, createdAt
+doctors/{id}      : name, spec, schedule, image, order, createdAt
+diseases/{id}     : title, symptoms, diagnosis, treatment, price,
+                    description, status («منشور» / «مخفي»), createdAt
+patients/{fileNo} : fileNo, name, phone, createdAt   (رقم الملف = معرف الوثيقة)
+results/{id}      : fileNo, type, title, notes, ai, approved, createdAt
+packages/{id}     : name, price, desc, active, createdAt
+reviews/{id}      : name, rating (1-5), text, published, createdAt
+blood/stock       : كميات لكل فصيلة "O+".."AB-" + updatedAt
+blood/donors      : items[{name, phone, type, area}] + updatedAt
+posts/{id}        : title, body, date (اختياري — تظهر في قسم الأخبار بالموقع إن وجدت)

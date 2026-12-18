@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>لوحة تحكم - مستشفى الدكتور عبدالوهاب عجلان</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,Arial}
+body{background:#f1f5f9;color:#12263a}
+header{background:#0b3d91;color:#fff;padding:16px 4%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}
+header b{font-size:20px}header span{background:#16a34a;padding:6px 12px;border-radius:20px;font-size:12px}
+.wrap{padding:20px 4%;display:grid;grid-template-columns:220px 1fr;gap:16px}
+nav{background:#fff;border-radius:16px;padding:14px;height:fit-content;position:sticky;top:16px}
+nav button{display:block;width:100%;text-align:right;background:none;border:0;padding:11px;border-radius:10px;cursor:pointer;font-weight:700;font-size:14px}
+nav button.active,nav button:hover{background:#eff6ff;color:#0b3d91}
+main{display:flex;flex-direction:column;gap:16px}
+.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px #0001}
+h2{color:#0b3d91;margin-bottom:10px}h3{margin:14px 0 8px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5e1;border-radius:10px;margin:5px 0}
+label.chk{display:flex;align-items:center;gap:8px;font-size:14px;margin:6px 0}
+label.chk input{width:auto;margin:0}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px}
+.stockGrid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.btn{background:#e11d48;color:#fff;padding:11px 18px;border-radius:10px;border:0;font-weight:800;cursor:pointer}.btn2{background:#0b3d91;color:#fff;padding:11px 18px;border-radius:10px;border:0;font-weight:800;cursor:pointer}.btnG{background:#16a34a;color:#fff;padding:9px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}.btnD{background:#fee2e2;color:#dc2626;padding:9px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+button:disabled{opacity:.6;cursor:default}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{padding:10px;border-bottom:1px solid #e2e8f0;text-align:right}
+.tblwrap{overflow-x:auto}
+.badge{background:#dcfce7;color:#166534;padding:4px 10px;border-radius:20px;font-size:12px;display:inline-block}.badgeR{background:#fee2e2;color:#991b1b;padding:4px 10px;border-radius:20px;font-size:12px;display:inline-block}.badgeY{background:#fef9c3;color:#854d0e;padding:4px 10px;border-radius:20px;font-size:12px;display:inline-block}
+.tab{display:none}.tab.active{display:block}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.kpi .card{text-align:center}.kpi b{font-size:28px;color:#0b3d91;display:block}
+.switch{font-size:13px;color:#64748b}
+.note{background:#fff7ed;border:1px solid #fed7aa;color:#9a3412;border-radius:10px;padding:10px;font-size:13px;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.note button{background:#9a3412;color:#fff;border:0;padding:7px 12px;border-radius:8px;cursor:pointer;font-weight:700;font-size:12px}
+.note.err{background:#fef2f2;border-color:#fecaca;color:#991b1b}
+.empty{color:#64748b;font-size:13px;padding:10px 0}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%) translateY(20px);background:#0b3d91;color:#fff;padding:12px 20px;border-radius:12px;font-weight:700;font-size:14px;opacity:0;pointer-events:none;transition:.25s;z-index:999;max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:#16a34a}.toast.err{background:#dc2626}.toast.info{background:#0b3d91}
+@media(max-width:800px){.wrap{grid-template-columns:1fr}.kpi,.row,.row3,.stockGrid{grid-template-columns:1fr}nav{position:static}}
+</style>
+</head>
+<body>
+<header><div><b>🏥 لوحة تحكم المستشفى</b><p style="font-size:13px;opacity:.9">مستشفى الدكتور عبدالوهاب عجلان - صنعاء</p></div><div><span id="conn">🟡 جاري الاتصال...</span> <button class="btn" onclick="location.href='index.html'">عرض الموقع ↗</button></div></header>
+
+<div class="wrap">
+<nav>
+<button class="active" onclick="show('dash',this)">📊 لوحة المعلومات</button>
+<button onclick="show('book',this)">📅 الحجوزات</button>
+<button onclick="show('doctors',this)">👨‍⚕️ الأطباء</button>
+<button onclick="show('disease',this)">🔍 صفحات الأمراض</button>
+<button onclick="show('patients',this)">🔐 بوابة المريض</button>
+<button onclick="show('ai',this)">🤖 الذكاء الاصطناعي</button>
+<button onclick="show('blood',this)">🩸 بنك الدم</button>
+<button onclick="show('packages',this)">💎 الباقات والصيدلية</button>
+<button onclick="show('chat',this)">💬 الشات بوت</button>
+<button onclick="show('reviews',this)">⭐ تقييمات جوجل</button>
+<button onclick="show('settings',this)">⚙️ إعدادات الموقع</button>
+</nav>
+
+<main>
+<div class="tab active" id="dash">
+<div class="kpi"><div class="card"><b id="kpiToday">0</b>حجز اليوم</div><div class="card"><b id="kpiNew">0</b>حجز جديد</div><div class="card"><b id="kpiDonors">0</b>متبرع دم</div><div class="card"><b id="kpiRating">5.0 ⭐</b>تقييم جوجل</div></div>
+<div class="card"><h2>📊 آخر النشاطات</h2><div class="tblwrap"><table><tr><th>الوقت</th><th>النشاط</th><th>الحالة</th></tr><tbody id="dashActivity"><tr><td colspan="3" class="empty">جاري التحميل...</td></tr></tbody></table></div></div>
+</div>
+
+<div class="tab" id="book"><div class="card"><h2>📅 الحجوزات</h2>
+<div id="bookNote"></div>
+<div class="tblwrap"><table><tr><th>المريض</th><th>الجوال</th><th>القسم</th><th>التاريخ</th><th>الحالة</th><th>إجراء</th></tr><tbody id="bookRows"><tr><td colspan="6" class="empty">جاري التحميل...</td></tr></tbody></table></div>
+<h3>➕ إضافة حجز يدوي</h3><div class="row"><input id="bkName" placeholder="اسم المريض"><input id="bkPhone" placeholder="رقم الجوال"></div><div class="row"><select id="bkDept"><option>الباطنية والقلب</option><option>النساء والولادة</option><option>الأطفال والخدج</option><option>العظام والمفاصل</option><option>الجراحة العامة</option><option>الطوارئ</option></select><input id="bkDate" type="datetime-local"></div><button class="btn2" id="bkAddBtn" onclick="addBooking()">إضافة الحجز</button>
+</div></div>
+
+<div class="tab" id="doctors"><div class="card"><h2>👨‍⚕️ الأطباء</h2>
+<div id="docNote"></div>
+<div class="tblwrap"><table><tr><th>الطبيب</th><th>التخصص</th><th>الدوام</th><th>إجراء</th></tr><tbody id="docRows"><tr><td colspan="4" class="empty">جاري التحميل...</td></tr></tbody></table></div>
+<h3>➕ إضافة طبيب جديد</h3><div class="row"><input id="docName" placeholder="اسم الطبيب"><input id="docSpec" placeholder="التخصص"></div><div class="row"><input id="docSchedule" placeholder="الدوام - مثال: 9ص - 9م"><input id="docImage" placeholder="رابط صورة الطبيب (اختياري)"></div><button class="btn2" onclick="addDoctor()">إضافة طبيب</button><p class="switch">سيظهر الطبيب الجديد في الموقع مباشرة بعد الحفظ.</p>
+</div></div>
+
+<div class="tab" id="disease"><div class="card"><h2>🔍 صفحات الأمراض (SEO)</h2>
+<div id="disNote"></div>
+<div class="tblwrap"><table><tr><th>المرض</th><th>الحالة</th><th>إجراء</th></tr><tbody id="disRows"><tr><td colspan="3" class="empty">جاري التحميل...</td></tr></tbody></table></div>
+<h3>➕ إضافة صفحة مرض جديدة</h3><input id="disTitle" placeholder="اسم المرض - مثال: علاج القولون في صنعاء"><div class="row"><input id="disSymptoms" placeholder="الأعراض"><input id="disDiagnosis" placeholder="التشخيص"></div><div class="row"><input id="disTreatment" placeholder="العلاج"><input id="disPrice" placeholder="سعر الكشفية بالريال"></div><textarea id="disDesc" placeholder="وصف كامل للصفحة - يظهر في جوجل"></textarea><button class="btn2" onclick="addDisease()">إضافة صفحة المرض</button>
+</div></div>
+
+<div class="tab" id="patients"><div class="card"><h2>🔐 بوابة المريض</h2>
+<div id="patNote"></div>
+<div class="tblwrap"><table><tr><th>رقم الملف</th><th>المريض</th><th>الجوال</th><th>النتائج</th><th>إجراء</th></tr><tbody id="patRows"><tr><td colspan="5" class="empty">جاري التحميل...</td></tr></tbody></table></div>
+<h3>➕ إضافة مريض</h3><div class="row3"><input id="patFile" placeholder="رقم الملف - مثال: 8457192"><input id="patName" placeholder="اسم المريض"><input id="patPhone" placeholder="رقم الجوال"></div><button class="btn2" onclick="addPatient()">إضافة المريض</button>
+<div id="patPanel" style="display:none;margin-top:16px;border-top:1px solid #e2e8f0;padding-top:14px">
+<h3 id="patPanelTitle">نتائج المريض</h3>
+<div class="tblwrap"><table><tr><th>النوع</th><th>العنوان</th><th>ملاحظات / قراءة AI</th><th>الحالة</th><th>إجراء</th></tr><tbody id="resRows"></tbody></table></div>
+<h3>➕ رفع نتيجة للمريض</h3><div class="row"><select id="resType"><option>نتيجة مختبر</option><option>أشعة</option><option>وصفة طبية</option><option>فاتورة</option></select><input id="resTitle" placeholder="عنوان النتيجة - مثال: سكر صائم"></div><textarea id="resNotes" placeholder="قراءة AI أو ملاحظات - مثال: 128 - مرتفع قليلاً"></textarea><button class="btn2" onclick="addResult()">رفع النتيجة</button>
+</div>
+</div></div>
+
+<div class="tab" id="ai"><div class="card"><h2>🤖 الذكاء الاصطناعي يقرأ التحاليل</h2>
+<p><b>الحالة:</b> <span class="badge">مفعّل</span> | <span id="aiStats">تحاليل مسجلة: 0 | بانتظار مراجعة: 0</span></p>
+<div class="tblwrap"><table><tr><th>المريض</th><th>نوع التحليل / العنوان</th><th>نتيجة AI</th><th>إجراء</th></tr><tbody id="aiRows"></tbody></table></div>
+<h3>⚙️ إعدادات AI</h3><label class="chk"><input type="checkbox" id="aiEnabled"> تفعيل القراءة التلقائية للتحاليل</label><label class="chk"><input type="checkbox" id="aiDisclaimer"> إظهار تنبيه "استرشادي ولا يغني عن الطبيب"</label><label class="chk"><input type="checkbox" id="aiReview"> طلب مراجعة طبيب قبل إرسال النتيجة للمريض</label><textarea id="aiAdvice" placeholder="نص التوصية الافتراضي - مثال: يُنصح بمراجعة الطبيب خلال 3 أيام"></textarea><button class="btn2" onclick="saveAi()">حفظ</button>
+</div></div>
+
+<div class="tab" id="blood"><div class="card"><h2>🩸 بنك الدم</h2>
+<div class="stockGrid" id="stockCards"></div>
+<h3>🚨 إرسال طلب دم عاجل</h3><div class="row"><select id="urgType"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select><input id="urgUnits" placeholder="عدد الوحدات المطلوبة"></div><input id="urgDept" placeholder="القسم - مثال: الطوارئ - سرير 4"><button class="btn" onclick="urgentBlood()">🔔 إرسال تنبيه عاجل للمتبرعين</button>
+<h3>المتبرعون المسجلون: <span id="donorCount">0</span> متبرع</h3>
+<div class="tblwrap"><table><tr><th>الاسم</th><th>الفصيلة</th><th>الجوال</th><th>الحي</th><th>إجراء</th></tr><tbody id="dnRows"></tbody></table></div>
+<h3>➕ إضافة متبرع</h3><div class="row"><input id="dnName" placeholder="الاسم الكامل"><input id="dnPhone" placeholder="رقم الجوال"></div><div class="row"><select id="dnType"><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select><input id="dnArea" placeholder="الحي - مثال: شارع التلفزيون"></div><button class="btn2" onclick="addDonor()">إضافة متبرع</button>
+</div></div>
+
+<div class="tab" id="packages"><div class="card"><h2>💎 الباقات الصحية + الصيدلية</h2>
+<div id="pkgNote"></div>
+<div class="tblwrap"><table><tr><th>الباقة / الدواء</th><th>السعر</th><th>الحالة</th><th>إجراء</th></tr><tbody id="pkgRows"><tr><td colspan="4" class="empty">جاري التحميل...</td></tr></tbody></table></div>
+<h3>➕ إضافة باقة / دواء</h3><div class="row"><input id="pkgName" placeholder="اسم الباقة أو الدواء"><input id="pkgPrice" placeholder="السعر بالريال اليمني"></div><textarea id="pkgDesc" placeholder="الوصف"></textarea><label class="chk"><input type="checkbox" id="pkgActive" checked> مفعلة وتظهر في الموقع</label><button class="btn2" onclick="addPackage()">إضافة</button>
+</div></div>
+
+<div class="tab" id="chat"><div class="card"><h2>💬 الشات بوت الذكي</h2>
+<p><b>الحالة:</b> <span class="badge">يعمل 24 ساعة</span></p>
+<h3>✏️ تعديل إجابات البوت</h3>
+<div id="chatAnswers"></div>
+<button class="btn2" onclick="saveChatbot()">حفظ إجابات البوت</button>
+<h3>محادثات تحتاج موظف بشري</h3>
+<p class="empty">لا توجد محادثات محفوظة بعد — تظهر هنا تلقائيًا عندما يُربط الشات البوت بقاعدة البيانات ويسجّل الطلبات التي تحتاج موظفًا.</p>
+</div></div>
+
+<div class="tab" id="reviews"><div class="card"><h2>⭐ تقييمات جوجل - <span id="revAvg">5.0</span></h2>
+<div id="revNote"></div>
+<div class="tblwrap"><table><tr><th>المريض</th><th>التقييم</th><th>التعليق</th><th>الحالة</th><th>إجراء</th></tr><tbody id="revRows"><tr><td colspan="5" class="empty">جاري التحميل...</td></tr></tbody></table></div>
+<h3>➕ إضافة تقييم</h3><div class="row3"><input id="revName" placeholder="اسم المريض"><select id="revRating"><option value="5">5 نجوم</option><option value="4">4 نجوم</option><option value="3">3 نجوم</option><option value="2">2 نجوم</option><option value="1">نجمة</option></select><button class="btn2" onclick="addReview()">إضافة التقييم</button></div><input id="revComment" placeholder="نص التعليق">
+<h3>تقييم بعد الزيارة - رسالة تلقائية</h3><label class="chk"><input type="checkbox" id="revEnabled"> إرسال رسالة تقييم بعد خروج المريض بساعة عبر واتساب</label><textarea id="revText"></textarea><button class="btn2" onclick="saveReviewMsg()">حفظ</button>
+</div></div>
+
+<div class="tab" id="settings"><div class="card"><h2>⚙️ إعدادات الموقع - البيانات الأساسية</h2>
+<div class="row"><input id="stName" placeholder="اسم المستشفى"><input id="stPhone" placeholder="رقم الحجز / الطوارئ"></div>
+<div class="row"><input id="stLandline" placeholder="الهاتف الأرضي"><input id="stAddress" placeholder="العنوان"></div>
+<div class="row"><input id="stWhatsapp" placeholder="رابط واتساب"><input id="stExtra" placeholder="أرقام إضافية"></div>
+<h3>تفعيل / إيقاف الأقسام</h3>
+<label class="chk"><input type="checkbox" id="tgDiseases"> صفحات الأمراض</label>
+<label class="chk"><input type="checkbox" id="tgPortal"> بوابة المريض</label>
+<label class="chk"><input type="checkbox" id="tgChatbot"> الشات بوت</label>
+<label class="chk"><input type="checkbox" id="tgPwa"> تطبيق PWA</label>
+<label class="chk"><input type="checkbox" id="tgAi"> الذكاء الاصطناعي للتحاليل</label>
+<label class="chk"><input type="checkbox" id="tgBlood"> بنك الدم</label>
+<label class="chk"><input type="checkbox" id="tgPharmacy"> الصيدلية</label><br>
+<button class="btn" style="width:100%" onclick="saveSettings()">💾 حفظ كل الإعدادات</button>
+<p class="switch" style="margin-top:10px">الإعدادات تُحفظ في قاعدة بيانات Firestore (settings/hospital) وتظهر للزوار مباشرة.</p>
+</div></div>
+
+</main>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+function show(id,btn){document.querySelectorAll('.tab').forEach(t=>t.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active')}
+window.show=show;
+setTimeout(function(){if(!window.__fbInit){var c=document.getElementById('conn');if(c){c.textContent='🔴 تعذر تحميل قاعدة البيانات';c.style.background='#dc2626'}var t=document.getElementById('toast');if(t){t.className='toast err show';t.textContent='تعذر الاتصال بـ Firebase — تحقق من الإنترنت'}}},7000);
+</script>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, doc, getDoc, getDocs, addDoc, setDoc, updateDoc, deleteDoc, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyB_gssq6MH1DZtNpuN_ABE9GYVuk3Zq1Ec",
+  authDomain: "ajlan-977c4.firebaseapp.com",
+  projectId: "ajlan-977c4",
+  storageBucket: "ajlan-977c4.firebasestorage.app",
+  messagingSenderId: "530258811825",
+  appId: "1:530258811825:web:57f3ae82423491c08a7b90",
+  measurementId: "G-2EX2YC8GCG"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+window.__fbInit = true;
+
+/* ================= القيم الافتراضية (تظهر إن لم يوجد مستند بعد) ================= */
+const DEF = {
+  settings: {
+    name: "مستشفى الدكتور عبدالوهاب عجلان",
+    phone: "777947999",
+    landline: "01/310004",
+    address: "الحصبة - شارع التلفزيون - صنعاء",
+    whatsapp: "https://wa.me/967777947999",
+    extraPhones: "777881217 / 785050912",
+    toggles: { diseases: true, portal: true, chatbot: true, pwa: true, ai: true, blood: true, pharmacy: true },
+    chatbot: [
+      { q: "كم سعر الكشف؟", a: "سعر الكشفية يبدأ من 1,200 ر.ي - اضغط احجز الآن." },
+      { q: "متى دوام الأطباء؟", a: "السبت - الخميس 9 ص - 9 م، والطوارئ 24 ساعة." },
+      { q: "وين موقعكم؟", a: "صنعاء - الحصبة - شارع التلفزيون - جوار يمن موبايل - تقاطع شارع الثلاثين." },
+      { q: "هل تعملون 24 ساعة؟", a: "نعم، الطوارئ والمختبر يعملون 24 ساعة." }
+    ],
+    ai: { enabled: true, disclaimer: true, doctorReview: true, advice: "يُنصح بمراجعة الطبيب خلال 3 أيام" },
+    reviewMsg: { enabled: true, text: "كيف كانت تجربتك اليوم؟ قيّمنا من 1 إلى 5 ⭐" }
+  },
+  stock: { "O+": 6, "O-": 2, "A+": 18, "A-": 3, "B+": 11, "B-": 2, "AB+": 2, "AB-": 1 },
+  donors: [
+    { name: "محمد أحمد", phone: "777111333", type: "O+", area: "شارع التلفزيون", status: "قريب - 2 كم" },
+    { name: "علي حسن", phone: "777222444", type: "O+", area: "حدة", status: "قريب - 4 كم" }
+  ],
+  doctors: [
+    { name: "د. عبدالوهاب عجلان", spec: "المدير العام — استشاري أول القلب والأوعية الدموية", schedule: "9ص - 9م" },
+    { name: "د. فهد الفهد", spec: "استشاري الجراحة العامة والأوعية الدموية", schedule: "9ص - 9م" },
+    { name: "د. هدى الزبيري", spec: "استشارية الأطفال وحديثي الولادة", schedule: "الأحد، الاثنين، الثلاثاء" },
+    { name: "د. نهى البنهاني", spec: "استشارية أطفال", schedule: "السبت، الخميس" },
+    { name: "د. شوق السعدون", spec: "استشارية أطفال", schedule: "الأربعاء" }
+  ],
+  diseases: [
+    { title: "علاج أمراض القلب في صنعاء", symptoms: "ألم الصدر، ضيق التنفس", diagnosis: "تخطيط قلب ECG، إيكو", treatment: "أدوية، قسطرة", price: "", description: "", status: "منشور" },
+    { title: "علاج مرض السكري", symptoms: "عطش شديد، كثرة تبول", diagnosis: "سكر صائم، HbA1c", treatment: "حمية، أدوية، أنسولين", price: "", description: "", status: "منشور" },
+    { title: "علاج ضغط الدم", symptoms: "صداع، دوخة", diagnosis: "قياس ضغط، تخطيط قلب", treatment: "أدوية ضغط، نظام غذائي", price: "", description: "", status: "منشور" }
+  ],
+  packages: [
+    { name: "عروض العمليات (البواسير/الفتق/المرارة)", price: "100 - 150 ألف ر.ي", desc: "", active: true },
+    { name: "عروض الأطفال والحضانة", price: "خصم 20% - 30%", desc: "", active: true },
+    { name: "الأشعة المقطعية CT", price: "حسب الاتفاق", desc: "", active: true }
+  ],
+  reviews: [
+    { name: "أحمد م.", rating: 5, text: "أفضل مستشفى في صنعاء، تعامل راقي", published: true },
+    { name: "فاطمة ع.", rating: 5, text: "الدكتور عبدالوهاب أنقذ حياة والدي", published: true }
+  ],
+  patients: [
+    { fileNo: "8457192", name: "أحمد محمد", phone: "777111222" }
+  ],
+  results: [
+    { fileNo: "8457192", type: "نتيجة مختبر", title: "سكر صائم", notes: "128 - مرتفع قليلاً", ai: "128 - مرتفع قليلاً", approved: false }
+  ]
+};
+
+const clone = o => JSON.parse(JSON.stringify(o));
+const localize = arr => (arr || []).map((x, i) => Object.assign({ _id: 'local_' + i, _local: true }, x));
+const S = { settings: clone(DEF.settings), settingsExists: false, bookings: [], doctors: [], diseases: [], packages: [], reviews: [], patients: [], results: [], stock: null, donors: null, errs: {}, openPatient: null };
+let okReads = 0;
+
+/* ================= أدوات مساعدة ================= */
+const $ = id => document.getElementById(id);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+let toastTimer = null;
+function toast(msg, kind) {
+  const t = $("toast"); if (!t) return;
+  t.textContent = msg; t.className = "toast show " + (kind || "info");
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => { t.className = "toast " + (kind || "info"); }, 3200);
+}
+window.toast = toast;
+function errMsg(e) {
+  const c = e && e.code ? String(e.code) : "";
+  if (c.includes("permission-denied")) return "قواعد الأمان تمنع هذا الإجراء — راجع FIRESTORE_RULES.txt";
+  if (c.includes("unavailable") || c.includes("failed-precondition")) return "تعذر الاتصال بقاعدة البيانات — تحقق من الإنترنت";
+  if (c.includes("not-found")) return "العنصر غير موجود";
+  return "خطأ في الاتصال بقاعدة البيانات";
+}
+async function runWrite(label, fn, doneMsg) {
+  toast(label, "info");
+  try { await fn(); toast(doneMsg || "تم الحفظ ✅", "ok"); return true; }
+  catch (e) { toast(errMsg(e), "err"); return false; }
+}
+function fmt(v) {
+  if (!v) return "-";
+  if (typeof v === "string") return v.replace("T", " ");
+  if (typeof v.toDate === "function") { const d = v.toDate(); return d.toLocaleDateString("ar-EG") + " " + d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }); }
+  if (typeof v.seconds === "number") { const d = new Date(v.seconds * 1000); return d.toLocaleDateString("ar-EG") + " " + d.toLocaleTimeString("ar-EG", { hour: "2-digit", minute: "2-digit" }); }
+  return String(v);
+}
+function tsMs(v) {
+  if (!v) return 0;
+  if (typeof v.toMillis === "function") return v.toMillis();
+  if (typeof v.seconds === "number") return v.seconds * 1000;
+  if (typeof v === "number") return v;
+  return 0;
+}
+function stars(n) {
+  const k = Math.max(1, Math.min(5, Number(n) || 5));
+  return "⭐".repeat(k);
+}
+function noteHTML(name, extraText) {
+  const parts = [];
+  if (S.errs[name]) parts.push('<div class="note err">تعذر قراءة البيانات من Firestore: ' + esc(S.errs[name]) + ' — تُعرض القيم الافتراضية حاليًا</div>');
+  else if (extraText) parts.push(extraText);
+  return parts.join("");
+}
+function seedNote(name) {
+  return '<div class="note">لا توجد بيانات محفوظة في Firestore بعد — تُعرض القيم الافتراضية الحالية. <button onclick="seedCollection(\'' + name + '\')">💾 حفظ القيم الافتراضية في قاعدة البيانات</button></div>';
+}
+
+/* ================= تحميل البيانات ================= */
+async function loadSettings() {
+  try {
+    const snap = await getDoc(doc(db, "settings", "hospital"));
+    S.settingsExists = snap.exists();
+    const d = snap.exists() ? (snap.data() || {}) : {};
+    const base = clone(DEF.settings);
+    S.settings = Object.assign(base, d, {
+      toggles: Object.assign(base.toggles, d.toggles || {}),
+      ai: Object.assign(base.ai, d.ai || {}),
+      reviewMsg: Object.assign(base.reviewMsg, d.reviewMsg || {}),
+      chatbot: Array.isArray(d.chatbot) && d.chatbot.length ? d.chatbot : base.chatbot
+    });
+    delete S.errs.settings;
+    okReads++;
+  } catch (e) { S.errs.settings = errMsg(e); }
+}
+
+async function loadBookings() {
+  try {
+    const snap = await getDocs(collection(db, "bookings"));
+    S.bookings = snap.docs.map(x => Object.assign({ _id: x.id }, x.data()));
+    S.bookings.sort((a, b) => (tsMs(b.createdAt) || 0) - (tsMs(a.createdAt) || 0));
+    delete S.errs.bookings;
+    okReads++;
+  } catch (e) { S.errs.bookings = errMsg(e); }
+}
+
+async function loadCollection(name) {
+  try {
+    const snap = await getDocs(collection(db, name));
+    S[name] = snap.docs.map(x => Object.assign({ _id: x.id }, x.data()));
+    delete S.errs[name];
+    okReads++;
+  } catch (e) {
+    S.errs[name] = errMsg(e);
+    S[name] = localize(clone(DEF[name] || []));
+  }
+}
+
+async function loadDoctors() { await loadCollection("doctors"); if (!S.doctors.length) S.doctors = localize(clone(DEF.doctors)); }
+async function loadDiseases() { await loadCollection("diseases"); if (!S.diseases.length) S.diseases = localize(clone(DEF.diseases)); }
+async function loadPackages() { await loadCollection("packages"); if (!S.packages.length) S.packages = localize(clone(DEF.packages)); }
+async function loadReviews() { await loadCollection("reviews"); if (!S.reviews.length) S.reviews = localize(clone(DEF.reviews)); }
+async function loadPatients() {
+  await loadCollection("patients"); await loadCollection("results");
+  if (!S.patients.length) { S.patients = localize(clone(DEF.patients)); if (!S.results.length) S.results = localize(clone(DEF.results)); }
+}
+
+async function loadStock() {
+  try {
+    const snap = await getDoc(doc(db, "blood", "stock"));
+    S.stock = snap.exists() ? Object.assign({}, DEF.stock, snap.data()) : clone(DEF.stock);
+    if (snap.exists()) { delete S.errs.stock; okReads++; }
+  } catch (e) { S.errs.stock = errMsg(e); S.stock = clone(DEF.stock); }
+}
+async function loadDonors() {
+  try {
+    const snap = await getDoc(doc(db, "blood", "donors"));
+    const d = snap.exists() ? (snap.data() || {}) : {};
+    S.donors = Array.isArray(d.items) ? d.items : clone(DEF.donors);
+    if (snap.exists()) { delete S.errs.donors; okReads++; }
+  } catch (e) { S.errs.donors = errMsg(e); S.donors = clone(DEF.donors); }
+}
+
+function updateConn() {
+  const c = $("conn"); if (!c) return;
+  if (okReads > 0) { c.textContent = "🟢 متصل بقاعدة البيانات"; c.style.background = "#16a34a"; }
+  else {
+    const msgs = Object.values(S.errs).join(" ");
+    if (msgs.includes("قواعد الأمان")) { c.textContent = "🟠 قواعد الأمان تمنع القراءة"; c.style.background = "#d97706"; }
+    else { c.textContent = "🔴 تعذر الاتصال بقاعدة البيانات"; c.style.background = "#dc2626"; }
+  }
+}
+
+/* ================= لوحة المعلومات ================= */
+function renderDash() {
+  const d = new Date();
+  const tstr = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+  $("kpiToday").textContent = S.bookings.filter(b => String(b.date || "").startsWith(tstr)).length;
+  $("kpiNew").textContent = S.bookings.filter(b => String(b.status || "جديد") === "جديد").length;
+  $("kpiDonors").textContent = (S.donors || []).length;
+  const pub = S.reviews.filter(r => r.published !== false && typeof r.rating !== "undefined");
+  const avg = pub.length ? (pub.reduce((a, r) => a + (Number(r.rating) || 0), 0) / pub.length) : 0;
+  $("kpiRating").textContent = (pub.length ? avg.toFixed(1) : "5.0") + " ⭐";
+
+  const rows = [];
+  S.bookings.slice(0, 5).forEach(b => {
+    rows.push('<tr><td>' + esc(fmt(b.createdAt)) + '</td><td>حجز - ' + esc(b.name || "") + ' - ' + esc(b.dept || "") + '</td><td>' + (String(b.status || "جديد") === "مؤكد" ? '<span class="badge">مؤكد</span>' : '<span class="badgeY">جديد</span>') + '</td></tr>');
+  });
+  S.results.slice(0, 3).forEach(r => {
+    rows.push('<tr><td>' + esc(fmt(r.createdAt)) + '</td><td>نتيجة - ' + esc(r.title || r.type || "") + '</td><td>' + (r.approved ? '<span class="badge">معتمدة</span>' : '<span class="badgeY">بانتظار الطبيب</span>') + '</td></tr>');
+  });
+  $("dashActivity").innerHTML = rows.length ? rows.join("") : '<tr><td colspan="3" class="empty">لا توجد نشاطات محفوظة بعد — الحجوزات الجديدة من الموقع ستظهر هنا.</td></tr>';
+}
+
+/* ================= الحجوزات ================= */
+function renderBookings() {
+  const tb = $("bookRows");
+  if (!S.bookings.length) {
+    tb.innerHTML = '<tr><td colspan="6" class="empty">لا توجد حجوزات محفوظة بعد — أي حجز من الموقع سيظهر هنا تلقائيًا.</td></tr>';
+  } else {
+    tb.innerHTML = S.bookings.map(b => {
+      const confirmed = String(b.status || "جديد") === "مؤكد";
+      return '<tr><td>' + esc(b.name || "-") + '</td><td>' + esc(b.phone || "-") + '</td><td>' + esc(b.dept || "-") + '</td><td>' + esc(fmt(b.date)) + '</td><td>' + (confirmed ? '<span class="badge">مؤكد</span>' : '<span class="badgeY">جديد</span>') + '</td><td>' +
+        '<button class="btnG" onclick="confirmBooking(\'' + b._id + '\')">تأكيد</button> <button class="btnD" onclick="deleteBooking(\'' + b._id + '\')">حذف</button></td></tr>';
+    }).join("");
+  }
+  $("bookNote").innerHTML = S.errs.bookings ? '<div class="note err">تعذر قراءة الحجوزات: ' + esc(S.errs.bookings) + '</div>' : "";
+}
+window.confirmBooking = async function (id) {
+  const b = S.bookings.find(x => x._id === id); if (!b) return;
+  if (String(b.status || "") === "مؤكد") { toast("الحجز مؤكد بالفعل", "info"); return; }
+  const ok = await runWrite("جاري تحديث الحالة...", () => updateDoc(doc(db, "bookings", id), { status: "مؤكد", confirmedAt: serverTimestamp() }), "تم تحديث الحالة إلى «مؤكد» ✅");
+  if (ok) { b.status = "مؤكد"; renderAll(); }
+};
+window.deleteBooking = async function (id) {
+  if (!confirm("حذف هذا الحجز نهائيًا؟")) return;
+  const ok = await runWrite("جاري الحذف...", () => deleteDoc(doc(db, "bookings", id)), "تم حذف الحجز ✅");
+  if (ok) { S.bookings = S.bookings.filter(x => x._id !== id); renderAll(); }
+};
+window.addBooking = async function () {
+  const name = $("bkName").value.trim(), phone = $("bkPhone").value.trim(), dept = $("bkDept").value, date = $("bkDate").value;
+  if (!name || !phone) { toast("اكتب اسم المريض ورقم الجوال", "err"); return; }
+  const btn = $("bkAddBtn"); if (btn) btn.disabled = true;
+  const ok = await runWrite("جاري حفظ الحجز...", () => addDoc(collection(db, "bookings"), { name, phone, dept, date, status: "جديد", source: "manual", createdAt: serverTimestamp() }), "تمت إضافة الحجز ✅");
+  if (btn) btn.disabled = false;
+  if (ok) { $("bkName").value = ""; $("bkPhone").value = ""; $("bkDate").value = ""; await loadBookings(); renderAll(); }
+};
+
+/* ================= الأطباء ================= */
+function renderDoctors() {
+  const tb = $("docRows");
+  if (!S.doctors.length) { tb.innerHTML = '<tr><td colspan="4" class="empty">لا يوجد أطباء بعد.</td></tr>'; }
+  else {
+    tb.innerHTML = S.doctors.map(d => '<tr><td>' + esc(d.name || "-") + (d._local ? ' <span class="badgeY">افتراضي</span>' : '') + '</td><td>' + esc(d.spec || "-") + '</td><td>' + esc(d.schedule || "-") + '</td><td>' +
+      (d._local ? '<button class="btnD" onclick="removeLocal(\'doctors\',\'' + d._id + '\')">إزالة</button>' : '<button class="btnD" onclick="deleteDocItem(\'doctors\',\'' + d._id + '\')">حذف</button>') + '</td></tr>').join("");
+  }
+  $("docNote").innerHTML = noteHTML("doctors", S.doctors.length && S.doctors[0]._local ? seedNote("doctors") : "");
+}
+window.addDoctor = async function () {
+  const name = $("docName").value.trim();
+  if (!name) { toast("اكتب اسم الطبيب", "err"); return; }
+  const payload = { name, spec: $("docSpec").value.trim(), schedule: $("docSchedule").value.trim(), image: $("docImage").value.trim(), order: Date.now(), createdAt: serverTimestamp() };
+  const ok = await runWrite("جاري حفظ الطبيب...", () => addDoc(collection(db, "doctors"), payload), "تمت إضافة الطبيب ✅");
+  if (ok) { $("docName").value = ""; $("docSpec").value = ""; $("docSchedule").value = ""; $("docImage").value = ""; await loadDoctors(); renderAll(); }
+};
+
+/* ================= صفحات الأمراض ================= */
+function renderDiseases() {
+  const tb = $("disRows");
+  if (!S.diseases.length) { tb.innerHTML = '<tr><td colspan="3" class="empty">لا توجد صفحات أمراض بعد.</td></tr>'; }
+  else {
+    tb.innerHTML = S.diseases.map(d => '<tr><td>' + esc(d.title || "-") + (d._local ? ' <span class="badgeY">افتراضي</span>' : '') + '</td><td>' + (d.status === "مخفي" ? '<span class="badgeR">مخفي</span>' : '<span class="badge">منشور</span>') + '</td><td>' +
+      (d._local ? '<button class="btnD" onclick="removeLocal(\'diseases\',\'' + d._id + '\')">إزالة</button>' : '<button class="btnD" onclick="deleteDocItem(\'diseases\',\'' + d._id + '\')">حذف</button>') + '</td></tr>').join("");
+  }
+  $("disNote").innerHTML = noteHTML("diseases", S.diseases.length && S.diseases[0]._local ? seedNote("diseases") : "");
+}
+window.addDisease = async function () {
+  const title = $("disTitle").value.trim();
+  if (!title) { toast("اكتب اسم المرض", "err"); return; }
+  const payload = { title, symptoms: $("disSymptoms").value.trim(), diagnosis: $("disDiagnosis").value.trim(), treatment: $("disTreatment").value.trim(), price: $("disPrice").value.trim(), description: $("disDesc").value.trim(), status: "منشور", createdAt: serverTimestamp() };
+  const ok = await runWrite("جاري حفظ صفحة المرض...", () => addDoc(collection(db, "diseases"), payload), "تمت إضافة صفحة المرض ✅ — ستظهر في الموقع");
+  if (ok) { ["disTitle", "disSymptoms", "disDiagnosis", "disTreatment", "disPrice", "disDesc"].forEach(k => $(k).value = ""); await loadDiseases(); renderAll(); }
+};
+
+/* ================= بوابة المريض ================= */
+function renderPatients() {
+  const tb = $("patRows");
+  if (!S.patients.length) { tb.innerHTML = '<tr><td colspan="5" class="empty">لا يوجد مرضى بعد.</td></tr>'; }
+  else {
+    tb.innerHTML = S.patients.map(p => {
+      const cnt = S.results.filter(r => String(r.fileNo) === String(p.fileNo)).length;
+      const id = String(p.fileNo || "");
+      return '<tr><td>' + esc(p.fileNo || "-") + '</td><td>' + esc(p.name || "-") + (p._local ? ' <span class="badgeY">افتراضي</span>' : '') + '</td><td>' + esc(p.phone || "-") + '</td><td>' + cnt + ' نتيجة</td><td>' +
+        '<button class="btn2" onclick="openPatient(\'' + esc(id) + '\')">فتح الملف</button> ' +
+        (p._local ? '<button class="btnD" onclick="removeLocal(\'patients\',\'' + esc(id) + '\')">إزالة</button>' : '<button class="btnD" onclick="deletePatient(\'' + esc(id) + '\')">حذف</button>') + '</td></tr>';
+    }).join("");
+  }
+  const anyLocal = S.patients.some(p => p._local) || S.results.some(r => r._local);
+  $("patNote").innerHTML = noteHTML("patients", anyLocal ? seedNote("patients") : "") + (S.errs.results ? '<div class="note err">تعذر قراءة النتائج: ' + esc(S.errs.results) + '</div>' : "");
+  renderPatientPanel();
+}
+function renderPatientPanel() {
+  const panel = $("patPanel");
+  if (!S.openPatient) { panel.style.display = "none"; return; }
+  panel.style.display = "block";
+  const p = S.patients.find(x => String(x.fileNo) === String(S.openPatient));
+  $("patPanelTitle").textContent = "نتائج المريض: " + (p ? (p.name + " — رقم الملف " + p.fileNo) : S.openPatient);
+  const list = S.results.filter(r => String(r.fileNo) === String(S.openPatient));
+  $("resRows").innerHTML = list.length ? list.map(r => '<tr><td>' + esc(r.type || "-") + '</td><td>' + esc(r.title || "-") + '</td><td>' + esc(r.ai || r.notes || "-") + '</td><td>' + (r.approved ? '<span class="badge">معتمدة</span>' : '<span class="badgeY">بانتظار المراجعة</span>') + '</td><td>' +
+    (r._local ? "" : '<button class="btnD" onclick="deleteResult(\'' + r._id + '\')">حذف</button>') + '</td></tr>').join("") : '<tr><td colspan="5" class="empty">لا توجد نتائج لهذا المريض بعد.</td></tr>';
+}
+window.openPatient = function (fileNo) { S.openPatient = fileNo; renderPatientPanel(); };
+window.addPatient = async function () {
+  const fileNo = $("patFile").value.trim(), name = $("patName").value.trim(), phone = $("patPhone").value.trim();
+  if (!fileNo || !name) { toast("اكتب رقم الملف واسم المريض", "err"); return; }
+  const ok = await runWrite("جاري حفظ المريض...", () => setDoc(doc(db, "patients", fileNo), { fileNo, name, phone, createdAt: serverTimestamp() }, { merge: true }), "تمت إضافة المريض ✅");
+  if (ok) { $("patFile").value = ""; $("patName").value = ""; $("patPhone").value = ""; await loadPatients(); renderAll(); }
+};
+window.addResult = async function () {
+  if (!S.openPatient) { toast("افتح ملف المريض أولًا", "err"); return; }
+  const title = $("resTitle").value.trim();
+  if (!title) { toast("اكتب عنوان النتيجة", "err"); return; }
+  const notes = $("resNotes").value.trim();
+  const payload = { fileNo: String(S.openPatient), type: $("resType").value, title, notes, ai: notes, approved: false, createdAt: serverTimestamp() };
+  const ok = await runWrite("جاري رفع النتيجة...", () => addDoc(collection(db, "results"), payload), "تم حفظ النتيجة ✅");
+  if (ok) { $("resTitle").value = ""; $("resNotes").value = ""; await loadPatients(); renderAll(); }
+};
+window.deletePatient = async function (fileNo) {
+  if (!confirm("حذف ملف المريض؟")) return;
+  const ok = await runWrite("جاري الحذف...", () => deleteDoc(doc(db, "patients", fileNo)), "تم حذف المريض ✅");
+  if (ok) { await loadPatients(); if (String(S.openPatient) === String(fileNo)) S.openPatient = null; renderAll(); }
+};
+window.deleteResult = async function (id) {
+  if (!confirm("حذف هذه النتيجة؟")) return;
+  const ok = await runWrite("جاري الحذف...", () => deleteDoc(doc(db, "results", id)), "تم حذف النتيجة ✅");
+  if (ok) { await loadPatients(); renderAll(); }
+};
+
+/* ================= الذكاء الاصطناعي ================= */
+function renderAi() {
+  $("aiEnabled").checked = !!S.settings.ai.enabled;
+  $("aiDisclaimer").checked = !!S.settings.ai.disclaimer;
+  $("aiReview").checked = !!S.settings.ai.doctorReview;
+  $("aiAdvice").value = S.settings.ai.advice || "";
+  const withAi = S.results;
+  const pending = withAi.filter(r => !r.approved && (r.ai || r.notes));
+  $("aiStats").textContent = "تحاليل مسجلة: " + withAi.length + " | بانتظار مراجعة: " + pending.length;
+  const tb = $("aiRows");
+  tb.innerHTML = withAi.length ? withAi.map(r => {
+    const p = S.patients.find(x => String(x.fileNo) === String(r.fileNo));
+    return '<tr><td>' + esc(p ? p.name : (r.fileNo || "-")) + '</td><td>' + esc(r.title || r.type || "-") + '</td><td>' + esc(r.ai || r.notes || "-") + '</td><td>' +
+      (r._local ? '<span class="switch">نموذج افتراضي</span>' : (r.approved ? '<span class="badge">معتمدة</span>' : '<button class="btnG" onclick="approveResult(\'' + r._id + '\')">اعتماد</button>')) + '</td></tr>';
+  }).join("") : '<tr><td colspan="4" class="empty">لا توجد تحاليل مسجلة بعد.</td></tr>';
+}
+window.saveAi = async function () {
+  const ai = { enabled: $("aiEnabled").checked, disclaimer: $("aiDisclaimer").checked, doctorReview: $("aiReview").checked, advice: $("aiAdvice").value.trim() };
+  const ok = await runWrite("جاري حفظ إعدادات AI...", () => setDoc(doc(db, "settings", "hospital"), { ai, updatedAt: serverTimestamp() }, { merge: true }), "تم حفظ إعدادات AI ✅");
+  if (ok) { S.settings.ai = ai; renderAll(); }
+};
+window.approveResult = async function (id) {
+  const ok = await runWrite("جاري اعتماد التقرير...", () => updateDoc(doc(db, "results", id), { approved: true }), "تم اعتماد التقرير ✅");
+  if (ok) { const r = S.results.find(x => x._id === id); if (r) r.approved = true; renderAll(); }
+};
+
+/* ================= بنك الدم ================= */
+function renderStock() {
+  const s = S.stock || DEF.stock;
+  const types = ["O+", "O-", "A+", "A-", "B+", "B-", "AB+", "AB-"];
+  $("stockCards").innerHTML = types.map(t => '<div class="card" style="text-align:center"><b style="font-size:20px;color:' + (t.indexOf("O") === 0 ? "#e11d48" : "#0b3d91") + '">' + t + '</b><input type="number" min="0" data-bt="' + t + '" value="' + (Number(s[t]) || 0) + '" style="text-align:center"></div>').join("") +
+    '<div style="display:flex;align-items:center"><button class="btn2" style="width:100%" onclick="saveStock()">💾 حفظ كميات بنك الدم</button></div>';
+}
+window.saveStock = async function () {
+  const obj = {};
+  document.querySelectorAll("#stockCards input[data-bt]").forEach(inp => { obj[inp.dataset.bt] = Math.max(0, parseInt(inp.value || "0", 10) || 0); });
+  obj.updatedAt = serverTimestamp();
+  const ok = await runWrite("جاري حفظ كميات الدم...", () => setDoc(doc(db, "blood", "stock"), obj, { merge: true }), "تم حفظ كميات الدم ✅");
+  if (ok) { await loadStock(); renderAll(); }
+};
+function renderDonors() {
+  const list = S.donors || [];
+  $("donorCount").textContent = list.length;
+  $("dnRows").innerHTML = list.length ? list.map((d, i) => '<tr><td>' + esc(d.name || "-") + '</td><td>' + esc(d.type || "-") + '</td><td>' + esc(d.phone || "-") + '</td><td>' + esc(d.area || "-") + '</td><td><button class="btnD" onclick="deleteDonor(' + i + ')">حذف</button></td></tr>').join("") : '<tr><td colspan="5" class="empty">لا يوجد متبرعون محفوظون بعد.</td></tr>';
+}
+window.addDonor = async function () {
+  const name = $("dnName").value.trim(), phone = $("dnPhone").value.trim();
+  if (!name || !phone) { toast("اكتب اسم المتبرع ورقم الجوال", "err"); return; }
+  const item = { name, phone, type: $("dnType").value, area: $("dnArea").value.trim() };
+  const items = (S.donors || []).concat([item]);
+  const ok = await runWrite("جاري حفظ المتبرع...", () => setDoc(doc(db, "blood", "donors"), { items, updatedAt: serverTimestamp() }, { merge: true }), "تمت إضافة المتبرع ✅");
+  if (ok) { $("dnName").value = ""; $("dnPhone").value = ""; $("dnArea").value = ""; await loadDonors(); renderAll(); }
+};
+window.deleteDonor = async function (i) {
+  if (!confirm("حذف هذا المتبرع؟")) return;
+  const items = (S.donors || []).filter((_, k) => k !== i);
+  const ok = await runWrite("جاري الحذف...", () => setDoc(doc(db, "blood", "donors"), { items, updatedAt: serverTimestamp() }, { merge: true }), "تم الحذف ✅");
+  if (ok) { await loadDonors(); renderAll(); }
+};
+window.urgentBlood = function () { toast("هذه نسخة عرض: إرسال التنبيه الفعلي للمتبرعين يحتاج ربط واتساب — لم يُرسل شيء", "info"); };
+
+/* ================= الباقات ================= */
+function renderPackages() {
+  const tb = $("pkgRows");
+  if (!S.packages.length) { tb.innerHTML = '<tr><td colspan="4" class="empty">لا توجد باقات بعد.</td></tr>'; }
+  else {
+    tb.innerHTML = S.packages.map(p => '<tr><td>' + esc(p.name || "-") + (p._local ? ' <span class="badgeY">افتراضي</span>' : '') + '</td><td>' + esc(p.price || "-") + '</td><td>' + (p.active === false ? '<span class="badgeR">موقوفة</span>' : '<span class="badge">مفعلة</span>') + '</td><td>' +
+      (p._local ? '<button class="btnD" onclick="removeLocal(\'packages\',\'' + p._id + '\')">إزالة</button>' : '<button class="btnD" onclick="deleteDocItem(\'packages\',\'' + p._id + '\')">حذف</button>') + '</td></tr>').join("");
+  }
+  $("pkgNote").innerHTML = noteHTML("packages", S.packages.length && S.packages[0]._local ? seedNote("packages") : "");
+}
+window.addPackage = async function () {
+  const name = $("pkgName").value.trim();
+  if (!name) { toast("اكتب اسم الباقة", "err"); return; }
+  const payload = { name, price: $("pkgPrice").value.trim(), desc: $("pkgDesc").value.trim(), active: $("pkgActive").checked, createdAt: serverTimestamp() };
+  const ok = await runWrite("جاري حفظ الباقة...", () => addDoc(collection(db, "packages"), payload), "تمت إضافة الباقة ✅");
+  if (ok) { $("pkgName").value = ""; $("pkgPrice").value = ""; $("pkgDesc").value = ""; $("pkgActive").checked = true; await loadPackages(); renderAll(); }
+};
+
+/* ================= الشات بوت ================= */
+function renderChatbot() {
+  $("chatAnswers").innerHTML = S.settings.chatbot.map((c, i) => '<label>سؤال: ' + esc(c.q || "") + '</label><input data-ci="' + i + '" value="' + esc(c.a || "") + '">').join("");
+}
+window.saveChatbot = async function () {
+  const chatbot = S.settings.chatbot.map((c, i) => {
+    const inp = document.querySelector('#chatAnswers input[data-ci="' + i + '"]');
+    return { q: c.q || "", a: inp ? inp.value.trim() : (c.a || "") };
+  });
+  const ok = await runWrite("جاري حفظ إجابات البوت...", () => setDoc(doc(db, "settings", "hospital"), { chatbot, updatedAt: serverTimestamp() }, { merge: true }), "تم حفظ إجابات البوت ✅");
+  if (ok) { S.settings.chatbot = chatbot; renderAll(); }
+};
+
+/* ================= التقييمات ================= */
+function renderReviews() {
+  const tb = $("revRows");
+  if (!S.reviews.length) { tb.innerHTML = '<tr><td colspan="5" class="empty">لا توجد تقييمات بعد.</td></tr>'; }
+  else {
+    tb.innerHTML = S.reviews.map(r => '<tr><td>' + esc(r.name || "-") + (r._local ? ' <span class="badgeY">افتراضي</span>' : '') + '</td><td>' + stars(r.rating) + '</td><td>' + esc(r.text || "-") + '</td><td>' + (r.published === false ? '<span class="badgeY">بانتظار النشر</span>' : '<span class="badge">منشور</span>') + '</td><td>' +
+      (r._local ? '<button class="btnD" onclick="removeLocal(\'reviews\',\'' + r._id + '\')">إزالة</button>' : ((r.published === false ? '<button class="btnG" onclick="publishReview(\'' + r._id + '\')">نشر</button> ' : '') + '<button class="btnD" onclick="deleteDocItem(\'reviews\',\'' + r._id + '\')">حذف</button>')) + '</td></tr>').join("");
+  }
+  const pub = S.reviews.filter(r => r.published !== false);
+  const avg = pub.length ? pub.reduce((a, r) => a + (Number(r.rating) || 0), 0) / pub.length : 5;
+  $("revAvg").textContent = avg.toFixed(1);
+  $("revNote").innerHTML = noteHTML("reviews", S.reviews.length && S.reviews[0]._local ? seedNote("reviews") : "");
+  $("revEnabled").checked = !!S.settings.reviewMsg.enabled;
+  $("revText").value = S.settings.reviewMsg.text || "";
+}
+window.publishReview = async function (id) {
+  const ok = await runWrite("جاري النشر...", () => updateDoc(doc(db, "reviews", id), { published: true }), "تم النشر في الموقع ✅");
+  if (ok) { const r = S.reviews.find(x => x._id === id); if (r) r.published = true; renderAll(); }
+};
+window.addReview = async function () {
+  const name = $("revName").value.trim(), text = $("revComment").value.trim();
+  if (!name || !text) { toast("اكتب اسم المريض ونص التعليق", "err"); return; }
+  const payload = { name, rating: Number($("revRating").value) || 5, text, published: false, createdAt: serverTimestamp() };
+  const ok = await runWrite("جاري حفظ التقييم...", () => addDoc(collection(db, "reviews"), payload), "تمت إضافة التقييم ✅");
+  if (ok) { $("revName").value = ""; $("revComment").value = ""; await loadReviews(); renderAll(); }
+};
+window.saveReviewMsg = async function () {
+  const reviewMsg = { enabled: $("revEnabled").checked, text: $("revText").value.trim() };
+  const ok = await runWrite("جاري حفظ رسالة التقييم...", () => setDoc(doc(db, "settings", "hospital"), { reviewMsg, updatedAt: serverTimestamp() }, { merge: true }), "تم الحفظ ✅");
+  if (ok) { S.settings.reviewMsg = reviewMsg; renderAll(); }
+};
+
+/* ================= إعدادات الموقع ================= */
+function renderSettings() {
+  const s = S.settings;
+  $("stName").value = s.name || ""; $("stPhone").value = s.phone || ""; $("stLandline").value = s.landline || "";
+  $("stAddress").value = s.address || ""; $("stWhatsapp").value = s.whatsapp || ""; $("stExtra").value = s.extraPhones || "";
+  $("tgDiseases").checked = !!s.toggles.diseases; $("tgPortal").checked = !!s.toggles.portal; $("tgChatbot").checked = !!s.toggles.chatbot;
+  $("tgPwa").checked = !!s.toggles.pwa; $("tgAi").checked = !!s.toggles.ai; $("tgBlood").checked = !!s.toggles.blood; $("tgPharmacy").checked = !!s.toggles.pharmacy;
+}
+window.saveSettings = async function () {
+  const payload = {
+    name: $("stName").value.trim(), phone: $("stPhone").value.trim(), landline: $("stLandline").value.trim(),
+    address: $("stAddress").value.trim(), whatsapp: $("stWhatsapp").value.trim(), extraPhones: $("stExtra").value.trim(),
+    toggles: { diseases: $("tgDiseases").checked, portal: $("tgPortal").checked, chatbot: $("tgChatbot").checked, pwa: $("tgPwa").checked, ai: $("tgAi").checked, blood: $("tgBlood").checked, pharmacy: $("tgPharmacy").checked },
+    updatedAt: serverTimestamp()
+  };
+  const ok = await runWrite("جاري حفظ الإعدادات...", () => setDoc(doc(db, "settings", "hospital"), payload, { merge: true }), "تم حفظ جميع الإعدادات ✅");
+  if (ok) { S.settings = Object.assign(S.settings, payload); S.settingsExists = true; renderAll(); }
+};
+
+/* ================= عمليات عامة ================= */
+window.deleteDocItem = async function (col, id) {
+  if (!confirm("حذف هذا العنصر نهائيًا؟")) return;
+  const ok = await runWrite("جاري الحذف...", () => deleteDoc(doc(db, col, id)), "تم الحذف ✅");
+  if (ok) {
+    if (col === "patients") await loadPatients();
+    else if (col === "doctors") await loadDoctors();
+    else if (col === "diseases") await loadDiseases();
+    else if (col === "packages") await loadPackages();
+    else if (col === "reviews") await loadReviews();
+    renderAll();
+  }
+};
+window.removeLocal = function (col, id) {
+  if (col === "patients") S[col] = S[col].filter(x => String(x.fileNo) !== String(id));
+  else S[col] = S[col].filter(x => String(x._id) !== String(id));
+  renderAll();
+};
+window.seedCollection = async function (col) {
+  if (!confirm("حفظ القيم الافتراضية في قاعدة البيانات؟")) return;
+  toast("جاري الحفظ...", "info");
+  try {
+    if (col === "patients") {
+      for (const p of S.patients.filter(x => x._local)) {
+        const d = Object.assign({}, p); delete d._local; delete d._id;
+        await setDoc(doc(db, "patients", String(d.fileNo)), Object.assign(d, { createdAt: serverTimestamp() }), { merge: true });
+      }
+      for (const r of S.results.filter(x => x._local)) {
+        const d = Object.assign({}, r); delete d._local; delete d._id;
+        await addDoc(collection(db, "results"), Object.assign(d, { createdAt: serverTimestamp() }));
+      }
+      await loadPatients();
+    } else {
+      const list = S[col].filter(x => x._local);
+      for (const item of list) {
+        const d = Object.assign({}, item); delete d._local; delete d._id;
+        await addDoc(collection(db, col), Object.assign(d, { createdAt: serverTimestamp() }));
+      }
+      if (col === "doctors") await loadDoctors(); else if (col === "diseases") await loadDiseases(); else if (col === "packages") await loadPackages(); else await loadReviews();
+    }
+    toast("تم حفظ القيم الافتراضية ✅", "ok");
+    renderAll();
+  } catch (e) { toast(errMsg(e), "err"); }
+};
+
+/* ================= التشغيل ================= */
+function renderAll() {
+  renderDash(); renderBookings(); renderDoctors(); renderDiseases(); renderPatients(); renderAi();
+  renderStock(); renderDonors(); renderPackages(); renderChatbot(); renderReviews(); renderSettings();
+}
+
+async function init() {
+  await Promise.allSettled([
+    loadSettings(), loadBookings(), loadDoctors(), loadDiseases(), loadPackages(), loadReviews(), loadPatients(), loadStock(), loadDonors()
+  ]);
+  renderAll();
+  updateConn();
+}
+init();
+</script>
+</body>
+</html>
