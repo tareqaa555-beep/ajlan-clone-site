@@ -102,6 +102,7 @@
       <div class="nav-more">
         <button type="button" class="nav-more-btn" aria-haspopup="true">المزيد <svg class="ic"><use href="#i-chev"/></svg></button>
         <div class="nav-drop">
+          <a href="blood.html"><svg class="ic"><use href="#i-drop"/></svg>بنك الدم الإلكتروني</a>
           <a href="calculators.html"><svg class="ic"><use href="#i-pulse"/></svg>حاسبات صحية ذكية</a>
           <a href="pharmacy.html"><svg class="ic"><use href="#i-pill"/></svg>الصيدلية الإلكترونية</a>
           <a href="telemedicine.html"><svg class="ic"><use href="#i-video"/></svg>استشارة فيديو</a>
@@ -124,6 +125,7 @@
   </div>
   <div id="mobileMenu">
     <a href="index.html" onclick="closeMenu()">الرئيسية</a>
+    <a href="blood.html" onclick="closeMenu()">بنك الدم الإلكتروني</a>
     <a href="about.html" onclick="closeMenu()">من نحن</a>
     <a href="departments.html" onclick="closeMenu()">الأقسام</a>
     <a href="doctors.html" onclick="closeMenu()">الأطباء</a>
@@ -323,51 +325,43 @@
         <p>من الحجز والاستشارة إلى المختبر والصيدلية — كل ما تحتاجه عائلتك في منصة واحدة.</p>
       </div>
       <div class="pk-head">
-        <h3>الباقات الصحية</h3>
-        <a href="packages.html">عرض جميع الباقات <svg class="ic"><use href="#i-arrow"/></svg></a>
+        <h3>عروضنا الحالية</h3>
+        <a href="packages.html">عرض جميع العروض <svg class="ic"><use href="#i-arrow"/></svg></a>
       </div>
       <div class="pkg-grid">
         <div class="pkg">
-          <h4>باقة المرأة</h4>
-          <div class="price">25,000 <small>ريال</small></div>
+          <h4>عروض العمليات</h4>
+          <div class="price">100,000 <small>ريال</small></div>
           <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg>فحص شامل</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>موجات فوق صوتية</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>تحاليل هرمونات</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>البواسير — 100 ألف ر.ي</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>الفتق — 100 ألف ر.ي</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>المرارة — 150 ألف ر.ي</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>لا تشمل الأدوية</li>
           </ul>
-          <button class="btn btn-outline" onclick="book('باقة المرأة')">احجز الباقة</button>
+          <button class="btn btn-outline" onclick="book('عروض العمليات')">احجز الآن</button>
         </div>
         <div class="pkg featured">
           <span class="pkg-badge">الأكثر طلبًا</span>
-          <h4 style="margin-top:14px">باقة القلب</h4>
-          <div class="price">35,000 <small>ريال</small></div>
+          <h4 style="margin-top:14px">عروض الأطفال والحضانة</h4>
+          <div class="price">خصم 30% <small>حضانة ورقود</small></div>
           <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg>تخطيط قلب ECG</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>إيكو قلب</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>استشارة طبية</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>معاينة مجانية</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>خصم 20% فحوصات وأشعة</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>خصم 30% حضانة ورقود</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>من 1 ديسمبر حتى 1 يناير</li>
           </ul>
-          <button class="btn btn-red" onclick="book('باقة القلب')">احجز الباقة</button>
+          <button class="btn btn-red" onclick="book('عروض الأطفال والحضانة')">احجز الآن</button>
         </div>
         <div class="pkg">
-          <h4>الباقة الأساسية</h4>
-          <div class="price">15,000 <small>ريال</small></div>
+          <h4>الأشعة المقطعية CT</h4>
+          <div class="price">حسب الفحص <small>تواصل معنا</small></div>
           <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg>فحص شامل + CBC</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>قياس الضغط والسكر</li>
-            <li><svg class="ic"><use href="#i-check"/></svg>استشارة عامة</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>فحوصات مقطعية دقيقة</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>صور واضحة وعالية الدقة</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>سرعة في الإنجاز</li>
           </ul>
-          <button class="btn btn-outline" onclick="book('الباقة الأساسية')">احجز الباقة</button>
+          <button class="btn btn-outline" onclick="book('أشعة مقطعية')">احجز الآن</button>
         </div>
-      </div>
-
-      <div id="offers" class="offers-sub">
-        <h3>عروض وباقات إضافية</h3>
-        <span>تتحدث تلقائيًا من لوحة تحكم الإدارة</span>
-      </div>
-      <div id="packagesGrid">
-        <div class="card"><b>عروض العمليات</b><p>البواسير 100 ألف ر.ي · الفتق 100 ألف · المرارة 150 ألف (لا تشمل الأدوية)</p><button class="btn btn-sm btn-red" onclick="book('عروض العمليات')">احجز</button></div>
-        <div class="card"><b>عروض الأطفال والحضانة</b><p>معاينة مجانية · خصم 20% فحوصات وأشعة · خصم 30% حضانة ورقود (1 ديسمبر – 1 يناير)</p><button class="btn btn-sm btn-red" onclick="book('عروض الأطفال والحضانة')">احجز</button></div>
-        <div class="card"><b>الأشعة المقطعية CT</b><p>فحوصات مقطعية بصور واضحة ودقيقة وسرعة إنجاز</p><button class="btn btn-sm btn-red" onclick="book('أشعة مقطعية')">احجز</button></div>
       </div>
     </div>
   </div>
@@ -599,17 +593,34 @@
   </div>
 </section>
 
-<!-- ===== شريط الطوارئ ===== -->
-<section class="block" style="padding-top:0;padding-bottom:10px">
+<!-- ===== بانر الطوارئ ===== -->
+<section class="block" id="emergency" style="padding-top:0;padding-bottom:12px">
   <div class="wrap">
-    <div class="em">
-      <div>
-        <h3>🚨 قسم الطوارئ يعمل 24/7</h3>
-        <p>فريق طوارئ جاهز لاستقبال الحالات الحرجة في أي وقت.</p>
-      </div>
-      <div class="em-actions">
-        <a class="btn btn-white" href="tel:777947999"><svg class="ic"><use href="#i-phone"/></svg>اتصل بالطوارئ: 777947999</a>
-        <a class="btn btn-white" href="https://wa.me/967777947999?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6"><svg class="ic"><use href="#i-wa"/></svg>واتساب</a>
+    <div class="emx">
+      <div class="emx-city" aria-hidden="true"></div>
+      <svg class="emx-ecg" viewBox="0 0 900 86" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,46 150,46 172,46 184,18 198,72 212,30 226,46 340,46 360,46 372,20 388,70 402,34 414,46 520,46 548,46 560,22 574,70 588,34 600,46 740,46 760,46 772,18 786,72 800,30 814,46 900,46"/></svg>
+      <div class="emx-in">
+        <div class="emx-main">
+          <div class="emx-icon" aria-hidden="true">
+            <svg viewBox="0 0 96 96">
+              <circle cx="52" cy="48" r="22" fill="#e11d48" stroke="#fff" stroke-width="4"/>
+              <path d="M52 35v26M39 48h26" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round"/>
+              <path d="M30 20a36 36 0 0 0 0 56M74 20a36 36 0 0 1 0 56" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".92"/>
+            </svg>
+          </div>
+          <div class="emx-copy">
+            <h3>قسم الطوارئ يعمل على<br>مدار الساعة <span dir="ltr">24/7</span></h3>
+            <p>فريق طبي جاهز للاستجابة الفورية<br>في الحالات الحرجة والإسعافية</p>
+          </div>
+          <div class="emx-stat"><b>متوسط زمن الاستجابة</b><span>أقل من 5 دقائق</span></div>
+        </div>
+        <div class="emx-act">
+          <a class="emx-map" href="https://www.google.com/maps/search/?api=1&query=15.396804,44.2057419" target="_blank" rel="noopener"><svg class="ic"><use href="#i-pin"/></svg>موقعنا على الخريطة</a>
+          <a class="emx-call" href="tel:777947999">
+            <span class="emx-phone"><svg class="ic"><use href="#i-phone"/></svg></span>
+            <span class="emx-call-t"><small>اتصل الآن</small><strong>777947999</strong></span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
@@ -620,6 +631,7 @@
   <div class="wrap">
     <div class="blood">
       <h2>🩸 بنك دم إلكتروني فوري — منقذ حياة</h2>
+      <p class="blood-more"><a class="btn btn-red" href="blood.html"><svg class="ic"><use href="#i-drop"/></svg>افتح صفحة بنك الدم الإلكتروني</a></p>
       <div class="urgent"><b>طلب عاجل:</b> أحتاج دم +O الآن — مريض في الطوارئ — الكمية: 4 وحدات (مثال توضيحي)</div>
       <button class="btn btn-red" onclick="alert('نسخة عرض للتصميم: التنبيه غير مفعّل')">🔔 تنبيه المتبرعين القريبين بضغطة واحدة</button>
       <div class="blood-types" id="bloodTypes">
@@ -732,6 +744,7 @@
         <h4>روابط سريعة</h4>
         <ul>
           <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="blood.html">بنك الدم الإلكتروني</a></li>
           <li><a href="about.html">عن المستشفى</a></li>
           <li><a href="doctors.html">الأطباء</a></li>
           <li><a href="packages.html">الباقات الصحية</a></li>

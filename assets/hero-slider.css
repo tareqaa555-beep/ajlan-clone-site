@@ -725,3 +725,19 @@
 }
 .hero-visual--slider { min-width: 0; }
 .hero-visual .ajlan-hero-v9 { max-width: 100%; }
+
+/* ===== إصلاح عرض السلايدر في هيرو عجلان (جوال) ===== */
+@media (max-width: 767px) {
+  .hero-visual .ajlan-hero-v9 { padding: 0 !important; }
+  .hero-visual .ajlan-hero-v9 .th9-grid { grid-template-columns: 1fr !important; grid-template-areas: "photo" "story" !important; gap: 10px !important; }
+  .hero-visual .ajlan-hero-v9 .th9-visual { width: 100% !important; max-width: 100% !important; aspect-ratio: 4 / 3 !important; }
+  .hero-visual .ajlan-hero-v9 .th9-editorial { padding: 0 !important; }
+  .hero-visual .ajlan-hero-v9 .th9-story-glass { max-width: 100% !important; width: 100% !important; margin-top: 0 !important; padding: 14px 16px !important; border-radius: 20px !important; }
+  .hero-visual .ajlan-hero-v9 .th9-headline { font-size: 20px !important; line-height: 1.45 !important; }
+  .hero-visual .ajlan-hero-v9 .th9-description { display: none !important; }
+  .hero-visual .ajlan-hero-v9 .th9-expand { margin-top: 8px !important; font-size: 13px !important; }
+  .hero-visual .ajlan-hero-v9 .th9-dock { width: 100% !important; max-width: 100% !important; margin-top: 10px !important; }
+  .hero-visual .ajlan-hero-v9 .th9-dock-row { min-height: 44px !important; justify-content: space-between !important; padding: 6px 10px !important; }
+  .hero-visual .ajlan-hero-v9 .th9-dots { max-width: none !important; justify-content: center !important; }
+  .hero-visual .ajlan-hero-v9 .th9-image-corner { top: 10px !important; left: 10px !important; transform: scale(.86) !important; }
+}
