@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خدمات ذكية: تذكيرات واتساب وحاسبات صحية | مستشفى الدكتور عبدالوهاب عجلان التخصصي</title>
+<meta name="description" content="تذكيرات ذكية عبر واتساب، حاسبات صحية تعمل فعليًا للسكر والـBMI والحمل، وصيدلية المستشفى مع توصيل للمنزل.">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0b3d91">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Tajawal:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+
+<!-- ===== أيقونات SVG ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M3.5 12h4l1.5-3 2.5 6 1.5-3h4"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 5a3.5 3.5 0 0 1 0 7M18 20c0-2.5-1-4.2-3-5"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="9.5" y="10" width="5" height="4" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></symbol>
+  <symbol id="i-check-plain" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l1.8-5A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="i-em" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-amb" viewBox="0 0 24 24"><path d="M3 16V8a1 1 0 0 1 1-1h9v9"/><path d="M13 9h4l4 4v3h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/><path d="M7 10v4M5 12h4"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M9 10h.01M15 10h.01M9 13h.01M15 13h.01"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 9h10v8a1 1 0 0 1-1 1h-1v3h-2v-3h-2v3H9v-3H8a1 1 0 0 1-1-1zM5 9.5a1.2 1.2 0 0 1 2.4 0v5A1.2 1.2 0 0 1 5 14.5zM16.6 9.5a1.2 1.2 0 0 1 2.4 0v5a1.2 1.2 0 0 1-2.4 0zM8 5.2l-.9-1.6.8-.4.9 1.7c.6-.2 1.3-.4 2.1-.4h.1c.8 0 1.5.2 2.1.4l.9-1.7.8.4-.9 1.6c1.2.8 2 2 2.1 3.4H5.9c.1-1.4.9-2.6 2.1-3.4zM9.5 7.2a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1zm5 0a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.5 12.6c0-2 1.7-3 1.7-3-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.4 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1 0 1.4-.7 2.6-.7 1.2 0 1.6.7 2.6.7 1.1 0 1.8-1 2.4-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.1-.8-2.1-3.1zM14.4 6.3c.5-.6.9-1.5.8-2.3-.8 0-1.7.5-2.3 1.2-.5.6-.9 1.4-.8 2.3.9.1 1.8-.5 2.3-1.2z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/></symbol>
+  <symbol id="i-med" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M5 3v5a5 5 0 0 0 10 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-3"/><circle cx="18" cy="11" r="2"/></symbol>
+
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11 12 3l9 8"/><path d="M5 10v10h14V10"/></symbol>
+  <symbol id="i-xray" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M2 12h3M19 12h3M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></symbol>
+  <symbol id="i-headset" viewBox="0 0 24 24"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="2" y="13" width="5" height="7" rx="2"/><rect x="17" y="13" width="5" height="7" rx="2"/><path d="M20 19a4 4 0 0 1-4 3h-2"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2"/></symbol>
+  <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 4v11m-4-4 4 4 4-4"/><path d="M4 18v2h16v-2"/></symbol>
+  <symbol id="i-expand" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></symbol>
+  <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 6.3"/><path d="M20 4v7h-7"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-6 10-6 10 6 10 6-3.6 6-10 6S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-mouse" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="5"/><path d="M12 7v4"/></symbol>
+  <symbol id="i-vr" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="11" rx="4"/><circle cx="8" cy="12.5" r="2"/><circle cx="16" cy="12.5" r="2"/><path d="M10 12.5h4"/></symbol>
+  <symbol id="i-sound" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="M16 9a4 4 0 0 1 0 6"/></symbol>
+  <symbol id="i-mute" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4z"/><path d="m16 9 5 6M21 9l-5 6"/></symbol>
+  <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4L20 8l-4-4L4 16z"/><path d="m14 6 4 4"/></symbol>
+</svg>
+
+<div class="demo">نسخة عرض للتصميم — صُممت بواسطة كريتيف ميديا 773201030</div>
+
+<!-- ===== الشريط العلوي ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="top-info">
+      <a href="tel:777947999"><svg class="ic"><use href="#i-phone"/></svg>777947999</a>
+      <a href="tel:01310004"><svg class="ic"><use href="#i-phone"/></svg>01/310004</a>
+      <span class="addr"><svg class="ic"><use href="#i-pin"/></svg>صنعاء - الحصبة - شارع التلفزيون</span>
+    </div>
+    <span class="top-badge"><svg class="ic" style="font-size:14px"><use href="#i-em"/></svg>طوارئ 24 ساعة</span>
+  </div>
+</div>
+
+<!-- ===== الهيدر ===== -->
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="assets/logo.png" alt="شعار مستشفى الدكتور عبدالوهاب عجلان">
+      <span class="brand-txt">
+        <b>مستشفى الدكتور عبدالوهاب عجلان</b>
+        <small>رعاية طبية متكاملة — صنعاء</small>
+      </span>
+    </a>
+    <nav class="main">
+      <a href="index.html">الرئيسية</a>
+      <a href="about.html">من نحن</a>
+      <a href="departments.html">الأقسام</a>
+      <a href="doctors.html">الأطباء</a>
+      <a href="packages.html">الباقات</a>
+      <a href="news.html">الأخبار</a>
+      <div class="nav-more">
+        <button type="button" class="nav-more-btn active" aria-haspopup="true">المزيد <svg class="ic"><use href="#i-chev"/></svg></button>
+        <div class="nav-drop">
+          <a href="blood.html"><svg class="ic"><use href="#i-drop"/></svg>بنك الدم الإلكتروني</a>
+          <a href="calculators.html"><svg class="ic"><use href="#i-pulse"/></svg>حاسبات صحية ذكية</a>
+          <a href="pharmacy.html"><svg class="ic"><use href="#i-pill"/></svg>الصيدلية الإلكترونية</a>
+          <a href="telemedicine.html"><svg class="ic"><use href="#i-video"/></svg>استشارة فيديو</a>
+          <a href="recovery.html"><svg class="ic"><use href="#i-heart"/></svg>متابعة ما بعد العملية</a>
+          <a href="ask-doctor.html"><svg class="ic"><use href="#i-chat"/></svg>اسأل الطبيب</a>
+          <a href="emergency.html"><svg class="ic"><use href="#i-amb"/></svg>الطوارئ LIVE</a>
+          <a href="reviews.html"><svg class="ic"><use href="#i-star"/></svg>آراء المرضى</a>
+          <a href="faq.html"><svg class="ic"><use href="#i-check"/></svg>الأسئلة الشائعة</a>
+          <a href="accreditations.html"><svg class="ic"><use href="#i-shield"/></svg>الشهادات والاعتمادات</a>
+          <a href="subscribe.html"><svg class="ic"><use href="#i-mail"/></svg>النشرة الصحية</a>
+          <a href="patient-portal.html"><svg class="ic"><use href="#i-user"/></svg>بوابة المريض</a>
+          <a href="services.html" class="active"><svg class="ic"><use href="#i-ai"/></svg>خدمات ذكية</a>
+          <a href="tour.html"><svg class="ic"><use href="#i-globe"/></svg>جولة افتراضية 360°</a>
+        </div>
+      </div>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="hdr-phone" href="tel:777947999"><svg class="ic"><use href="#i-phone"/></svg>777947999</a>
+      <a class="btn btn-red hdr-cta" href="https://wa.me/967777947999?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF"><svg class="ic"><use href="#i-wa"/></svg><span class="cta-long">احجز موعدك عبر واتساب</span><span class="cta-short">احجز موعدك</span></a>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="القائمة"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div id="mobileMenu">
+    <a href="index.html">الرئيسية</a>
+    <a href="blood.html">بنك الدم الإلكتروني</a>
+    <a href="about.html">من نحن</a>
+    <a href="departments.html">الأقسام</a>
+    <a href="doctors.html">الأطباء</a>
+    <a href="packages.html">الباقات</a>
+    <a href="news.html">الأخبار</a>
+    <a href="calculators.html">حاسبات صحية ذكية</a>
+    <a href="patient-portal.html">بوابة المريض</a>
+    <a href="services.html">خدمات ذكية</a>
+    <a href="tour.html">جولة افتراضية 360°</a>
+    <a href="pharmacy.html">الصيدلية الإلكترونية</a>
+    <a href="telemedicine.html">استشارة فيديو</a>
+    <a href="recovery.html">متابعة ما بعد العملية</a>
+    <a href="ask-doctor.html">اسأل الطبيب</a>
+    <a href="emergency.html">الطوارئ LIVE</a>
+    <a href="reviews.html">آراء المرضى</a>
+    <a href="faq.html">الأسئلة الشائعة</a>
+    <a href="accreditations.html">الشهادات والاعتمادات</a>
+    <a href="subscribe.html">النشرة الصحية</a>
+    <a href="contact.html">تواصل معنا</a>
+    <div class="m-actions">
+      <a class="btn btn-green" href="https://wa.me/967777947999?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF"><svg class="ic"><use href="#i-wa"/></svg>واتساب</a>
+      <a class="btn btn-red" href="tel:777947999"><svg class="ic"><use href="#i-phone"/></svg>اتصل بنا</a>
+    </div>
+  </div>
+</header>
+
+<!-- ===== تذكيرات ذكية عبر واتساب ===== -->
+<section class="sv-wa">
+  <div class="wrap">
+    <div class="sv-wa-grid">
+
+      <div class="sv-copy">
+        <span class="eyebrow">خدمات ذكية</span>
+        <h2><span class="sv-wa-ico"><svg class="ic"><use href="#i-wa"/></svg></span>تذكيرات ذكية عبر <em>واتساب</em></h2>
+        <p>لا تفوّت موعدك أو دواءك بعد الآن. نرسل لك تذكيرات تلقائية لمواعيدك، الأدوية، والفحوصات مباشرة على واتساب.</p>
+
+        <div class="sv-feats">
+          <div class="sv-feat">
+            <span class="f-ico" style="background:linear-gradient(135deg,#0b3d91,#155ecc)"><svg class="ic"><use href="#i-cal"/></svg></span>
+            <div><b>تذكير بالمواعيد</b><span>قبل الموعد بـ 24 ساعة ورسالة واحدة</span></div>
+          </div>
+          <div class="sv-feat">
+            <span class="f-ico" style="background:linear-gradient(135deg,#0284c7,#0ea5e9)"><svg class="ic"><use href="#i-pill"/></svg></span>
+            <div><b>تذكير بالأدوية</b><span>في وقت الجرعة مع اسم الدواء</span></div>
+          </div>
+          <div class="sv-feat">
+            <span class="f-ico" style="background:linear-gradient(135deg,#0e7490,#06b6d4)"><svg class="ic"><use href="#i-bell"/></svg></span>
+            <div><b>متابعة النتائج</b><span>إشعار عند صدور التحاليل</span></div>
+          </div>
+          <div class="sv-feat">
+            <span class="f-ico" style="background:linear-gradient(135deg,#e11d48,#fb7185)"><svg class="ic"><use href="#i-heart"/></svg></span>
+            <div><b>نصائح صحية</b><span>نصائح دورية من فريقك الطبي</span></div>
+          </div>
+        </div>
+
+        <a class="btn btn-wa btn-lg sv-wa-btn" href="https://wa.me/967777947999?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%A7%D9%84%D8%AA%D8%B0%D9%83%D9%8A%D8%B1%20%D8%A7%D9%84%D8%B0%D9%83%D9%8A%20%D8%B9%D8%A8%D8%B1%20%D9%88%D8%A7%D8%AA%D8%B3%D8%A7%D8%A8" target="_blank" rel="noopener"><svg class="ic"><use href="#i-wa"/></svg>فعّل التذكير عبر واتساب</a>
+        <div class="sv-wa-note">
+          <span><svg class="ic"><use href="#i-check-plain"/></svg>مجاني</span>
+          <span><svg class="ic"><use href="#i-check-plain"/></svg>آمن</span>
+          <span><svg class="ic"><use href="#i-check-plain"/></svg>يمكنك الإلغاء في أي وقت</span>
+        </div>
+      </div>
+
+      <div class="sv-phone-wrap">
+        <div class="sv-float ok">
+          <span class="ic" style="background:#dcfce7;color:#16a34a"><svg class="ic"><use href="#i-check"/></svg></span>
+          <div><b>تم تأكيد الموعد</b><small>غدًا 10:00 ص</small></div>
+        </div>
+
+        <div class="sv-phone">
+          <div class="sv-screen">
+            <div class="sv-wa-head">
+              <img src="assets/logo.png" alt="شعار المستشفى">
+              <div><b>مستشفى الدكتور عبدالوهاب عجلان</b><small>متصل الآن</small></div>
+              <div class="sv-wa-icons">☎ ⋮</div>
+            </div>
+            <div class="sv-chat">
+              <span class="sv-day">اليوم</span>
+              <div class="sv-bubble">
+                <b>مرحباً أحمد 👋</b>
+                تذكير: لديك موعد غدًا الأحد 22 يونيو 10:30 صباحًا مع د. خالد العباسي - عيادة الباطنية، الدور الثاني.
+                <div class="sv-mini-btns"><span>تأكيد الحضور</span><span>طلب إعادة جدولة</span></div>
+              </div>
+              <div class="sv-bubble green">
+                <b>حان وقت دواء الضغط 💊</b>
+                خذ قرص أملوديبين 5 ملغ بعد الإفطار، ولا تنسَ شرب الماء.
+              </div>
+              <div class="sv-bubble">
+                <div class="sv-result">
+                  <svg class="ic"><use href="#i-flask"/></svg>
+                  <div><b style="margin:0">صدرت نتيجة تحليل السكر التراكمي</b>اضغط لعرض النتيجة</div>
+                </div>
+              </div>
+              <div class="sv-bubble green">شكرًا، تم تأكيد الحضور ✅</div>
+            </div>
+            <div class="sv-chat-input"><span>اكتب رسالة...</span><i>➤</i></div>
+          </div>
+        </div>
+
+        <div class="sv-float sent">
+          <span class="ic" style="background:#dcfce7;color:#16a34a"><svg class="ic"><use href="#i-wa"/></svg></span>
+          <div><b>رسالة تذكير</b><small>تم الإرسال بنجاح</small></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== أدوات صحية ذكية ===== -->
+<section class="sv-sec white" id="calculators">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">أدوات صحية ذكية</span>
+      <h2>حاسبات صحية ذكية</h2>
+      <p>احسب مؤشراتك الصحية في ثوانٍ واتخذ قرارات أفضل لصحتك.</p>
+      <div class="line"></div>
+    </div>
+
+    <div class="sv-calc-grid">
+
+      <!-- حاسبة السكر -->
+      <div class="sv-calc" id="svSugar">
+        <div class="c-head">
+          <span class="c-ico q-red"><svg class="ic"><use href="#i-drop"/></svg></span>
+          <div><h3>حاسبة سكر الدم</h3><small>قِس مستوى السكر لديك</small></div>
+        </div>
+        <div class="sv-seg" id="svSugarSeg">
+          <button type="button" class="active" data-type="fasting" onclick="svSugarType(this,'fasting')">صائم</button>
+          <button type="button" data-type="after" onclick="svSugarType(this,'after')">بعد الأكل</button>
+          <button type="button" data-type="random" onclick="svSugarType(this,'random')">عشوائي</button>
+        </div>
+        <div class="sv-field">
+          <label for="svSugarVal">نتيجة السكر (mg/dL)</label>
+          <input id="svSugarVal" type="number" min="30" max="500" value="95" oninput="svSyncRange()">
+        </div>
+        <input class="sv-range" id="svSugarRange" type="range" min="50" max="300" value="95" oninput="svSugarRange()" aria-label="مستوى السكر">
+        <div class="sv-scale"><span>50</span><span>300</span></div>
+        <div class="sv-result-box ok" id="svSugarRes">
+          <b>ضمن المعدل الطبيعي</b>
+          سكر صائم طبيعي: 70 - 99 mg/dL
+        </div>
+        <a class="sv-link" href="calculators.html#sugar">اعرف المزيد <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <!-- حاسبة BMI -->
+      <div class="sv-calc" id="svBmi">
+        <div class="c-head">
+          <span class="c-ico q-blue"><svg class="ic"><use href="#i-pulse"/></svg></span>
+          <div><h3>حاسبة مؤشر كتلة الجسم BMI</h3><small>اعرف وزنك المثالي</small></div>
+        </div>
+        <div class="sv-two">
+          <div class="sv-field">
+            <label for="svBmiHeight">الطول (سم)</label>
+            <input id="svBmiHeight" type="number" min="100" max="230" value="172" oninput="svCalcBmi()">
+          </div>
+          <div class="sv-field">
+            <label for="svBmiWeight">الوزن (كجم)</label>
+            <input id="svBmiWeight" type="number" min="20" max="300" step="0.1" value="72" oninput="svCalcBmi()">
+          </div>
+        </div>
+        <div class="sv-bmi-bar">
+          <div class="sv-bmi-track"><span class="sv-bmi-mark" id="svBmiMark" style="left:40%"></span></div>
+          <div class="sv-bmi-labels"><span>نحافة</span><span>طبيعي</span><span>زيادة وزن</span><span>سمنة</span></div>
+        </div>
+        <div class="sv-result-box ok" id="svBmiRes">
+          <b>وزنك طبيعي</b>
+          مؤشر كتلة الجسم: 24.3 — استمر في الحفاظ على نمط صحي
+        </div>
+        <a class="sv-link" href="calculators.html#bmi">خطة غذائية مناسبة <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <!-- حاسبة الحمل -->
+      <div class="sv-calc" id="svPreg">
+        <div class="c-head">
+          <span class="c-ico q-red" style="background:#fce7f3;color:#be185d"><svg class="ic"><use href="#i-heart"/></svg></span>
+          <div><h3>حاسبة الحمل</h3><small>تابعي مراحل حملك أسبوعًا بأسبوع</small></div>
+        </div>
+        <div class="sv-field">
+          <label for="svLmp">أول يوم لآخر دورة شهرية</label>
+          <input id="svLmp" type="date" value="2025-05-12">
+        </div>
+        <div class="sv-preg-ready">
+          <div class="pink">عمر الحمل الآن<b id="svPregAge">27 أسبوع</b><span id="svPregTri" style="display:block;font-size:9px">الثلث الثاني</span></div>
+          <div class="blue">تاريخ الولادة المتوقع<b id="svPregEdu">19 / 02 / 2026</b></div>
+        </div>
+        <div class="sv-preg-bar">
+          <div class="sv-preg-track"><span class="sv-preg-mark" id="svPregMark" style="left:67%"></span></div>
+          <div class="sv-preg-labels"><span>0</span><span>الثلث الأول</span><span>الثلث الثاني</span><span>40</span></div>
+        </div>
+        <button type="button" class="btn btn-red btn-calc" onclick="svCalcPreg()"><svg class="ic"><use href="#i-cal"/></svg>احسبي الآن</button>
+        <div class="sv-result-box ok" id="svPregRes" style="margin-top:9px">
+          <b>النتيجة تقديرية</b>
+          تحسب 280 يومًا من أول يوم لآخر دورة، وقد يعدّلها الطبيب حسب السونار.
+        </div>
+        <a class="sv-link" href="calculators.html#preg">تفاصيل أكثر <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== صيدلية المستشفى ===== -->
+<section class="sv-pharm" id="pharmacy">
+  <div class="wrap">
+    <div class="sv-pharm-head">
+      <div>
+        <span class="eyebrow">صيدلية المستشفى</span>
+        <h2>اطلب دواءك ويصلك إلى المنزل</h2>
+        <p>تسوّق من تشكيلتنا المتنوعة من الأدوية والمنتجات الصحية مع توصيل سريع وآمن حتى باب منزلك.</p>
+      </div>
+      <div class="sv-pharm-feats">
+        <div class="sv-pf"><svg class="ic"><use href="#i-amb"/></svg><div>توصيل سريع<small>خلال 2-4 ساعات داخل المدينة</small></div></div>
+        <div class="sv-pf"><svg class="ic"><use href="#i-shield"/></svg><div>منتجات أصلية<small>من موزعين معتمدين</small></div></div>
+        <div class="sv-pf"><svg class="ic"><use href="#i-med"/></svg><div>حفظ آمن<small>بدرجات حرارة مناسبة</small></div></div>
+      </div>
+    </div>
+
+    <div class="sv-cats">
+      <a class="active" href="pharmacy.html">الكل</a>
+      <a href="pharmacy.html">أدوية عامة</a>
+      <a href="pharmacy.html">فيتامينات ومكملات</a>
+      <a href="pharmacy.html">العناية بالبشرة</a>
+      <a href="pharmacy.html">السكري والضغط</a>
+      <a href="pharmacy.html">أجهزة طبية</a>
+      <form class="sv-search" action="pharmacy.html" method="get">
+        <svg class="ic"><use href="#i-search"/></svg>
+        <input name="q" placeholder="ابحث عن دواء..." aria-label="ابحث عن دواء">
+      </form>
+    </div>
+
+    <div class="sv-prod-grid">
+      <article class="sv-prod">
+        <div class="pimg"><img src="assets/prod-cream.jpg" alt="كريم مرطب للبشرة" loading="lazy"></div>
+        <div class="pbody">
+          <span class="pcats">العناية بالبشرة</span>
+          <h4>كريم مرطب للبشرة</h4>
+          <p>50 مل · للبشرة الجافة والحساسة</p>
+          <span class="prate">★ 4.6 (164)</span>
+          <span class="pprice">89 <small>ر.ي</small></span>
+          <a class="btn btn-na" href="pharmacy.html"><svg class="ic"><use href="#i-cart"/></svg>أضف إلى السلة</a>
+        </div>
+      </article>
+      <article class="sv-prod">
+        <div class="pimg"><img src="assets/prod-glucometer.jpg" alt="جهاز قياس السكر" loading="lazy"></div>
+        <div class="pbody">
+          <span class="pcats">السكري</span>
+          <h4>جهاز قياس السكر</h4>
+          <p>مع 50 شريطًا ووخزات</p>
+          <span class="prate">★ 4.8 (76)</span>
+          <span class="pprice">129 <small>ر.ي</small></span>
+          <a class="btn btn-na" href="pharmacy.html"><svg class="ic"><use href="#i-cart"/></svg>أضف إلى السلة</a>
+        </div>
+      </article>
+      <article class="sv-prod">
+        <div class="pimg"><img src="assets/prod-omega.jpg" alt="أوميغا 3 - 1000 ملغ" loading="lazy"></div>
+        <div class="pbody">
+          <span class="pcats">فيتامينات ومكملات</span>
+          <h4>أوميغا 3 - 1000 ملغ</h4>
+          <p>60 كبسولة · لصحة القلب والدماغ</p>
+          <span class="prate">★ 4.7 (50)</span>
+          <span class="pprice">65 <small>ر.ي</small></span>
+          <a class="btn btn-na" href="pharmacy.html"><svg class="ic"><use href="#i-cart"/></svg>أضف إلى السلة</a>
+        </div>
+      </article>
+      <article class="sv-prod">
+        <div class="pimg"><img src="assets/prod-vitc.jpg" alt="فيتامين C - 1000 ملغ" loading="lazy"></div>
+        <div class="pbody">
+          <span class="pcats">فيتامينات ومكملات</span>
+          <h4>فيتامين C - 1000 ملغ</h4>
+          <p>20 قرصًا فوارًا · مناعة ونشاط</p>
+          <span class="prate">★ 4.8 (210)</span>
+          <span class="pprice">39 <small>ر.ي</small></span>
+          <a class="btn btn-na" href="pharmacy.html"><svg class="ic"><use href="#i-cart"/></svg>أضف إلى السلة</a>
+        </div>
+      </article>
+      <article class="sv-prod">
+        <div class="pimg"><img src="assets/prod-panadol.jpg" alt="بانادول إكسترا 500 ملغ" loading="lazy"></div>
+        <div class="pbody">
+          <span class="pcats">أدوية عامة</span>
+          <h4>بانادول إكسترا 500 ملغ</h4>
+          <p>20 قرصًا · مسكن وخافض حرارة</p>
+          <span class="prate">★ 4.8 (120)</span>
+          <span class="pprice">18.5 <small>ر.ي</small></span>
+          <a class="btn btn-na" href="pharmacy.html"><svg class="ic"><use href="#i-cart"/></svg>أضف إلى السلة</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="sv-delivery">
+      <div class="sd-txt">
+        <h3>توصيل مجاني للطلبات فوق 100 ر.ي</h3>
+        <p>اطلب الآن قبل 8 مساءً ليصلك طلبك في نفس اليوم.</p>
+        <div class="sd-feats">
+          <span><svg class="ic"><use href="#i-clock"/></svg>توصيل خلال 2-4 ساعات</span>
+          <span><svg class="ic"><use href="#i-shield"/></svg>دفع عند الاستلام أو إلكتروني</span>
+          <span><svg class="ic"><use href="#i-chat"/></svg>استشارة صيدلاني مجانية</span>
+        </div>
+      </div>
+      <a class="btn btn-white" href="pharmacy.html"><svg class="ic"><use href="#i-cart"/></svg>تصفح جميع المنتجات</a>
+    </div>
+  </div>
+</section>
+
+<script>
+/* ===== حاسبة السكر ===== */
+var svSugarCurrentType = 'fasting';
+function svSugarType(btn, type){
+  svSugarCurrentType = type;
+  document.querySelectorAll('#svSugarSeg button').forEach(function(b){ b.classList.remove('active'); });
+  if(btn) btn.classList.add('active');
+  svCalcSugar();
+}
+function svSyncRange(){
+  var v = document.getElementById('svSugarVal').value;
+  var r = document.getElementById('svSugarRange');
+  if(r && v !== '') r.value = Math.max(50, Math.min(300, Number(v)));
+  svCalcSugar();
+}
+function svSugarRange(){
+  var r = document.getElementById('svSugarRange');
+  document.getElementById('svSugarVal').value = r.value;
+  svCalcSugar();
+}
+function svCalcSugar(){
+  var v = Number(document.getElementById('svSugarVal').value);
+  var box = document.getElementById('svSugarRes');
+  if(!v || v < 20){ box.className = 'sv-result-box warn'; box.innerHTML = '<b>أدخل قراءة السكر أولًا</b>'; return; }
+  var type = svSugarCurrentType, label, status, cls, range;
+  if(type === 'fasting'){
+    label = 'سكر صائم'; range = '70 - 99 mg/dL';
+    if(v < 70){ status = 'منخفض'; cls = 'warn'; }
+    else if(v <= 99){ status = 'ضمن المعدل الطبيعي'; cls = 'ok'; }
+    else if(v <= 125){ status = 'مرتفع قليلًا (ما قبل السكري)'; cls = 'warn'; }
+    else { status = 'مرتفع — راجع الطبيب'; cls = 'danger'; }
+  } else if(type === 'after'){
+    label = 'سكر بعد الأكل'; range = 'أقل من 140 mg/dL';
+    if(v < 70){ status = 'منخفض'; cls = 'warn'; }
+    else if(v < 140){ status = 'ضمن المعدل الطبيعي'; cls = 'ok'; }
+    else if(v < 200){ status = 'مرتفع قليلًا'; cls = 'warn'; }
+    else { status = 'مرتفع — راجع الطبيب'; cls = 'danger'; }
+  } else {
+    label = 'سكر عشوائي'; range = 'أقل من 140 mg/dL';
+    if(v < 70){ status = 'منخفض'; cls = 'warn'; }
+    else if(v < 140){ status = 'ضمن المعدل الطبيعي'; cls = 'ok'; }
+    else if(v < 200){ status = 'مرتفع قليلًا'; cls = 'warn'; }
+    else { status = 'مرتفع جدًا — راجع الطبيب'; cls = 'danger'; }
+  }
+  box.className = 'sv-result-box ' + cls;
+  box.innerHTML = '<b>' + status + '</b>' + label + ' الطبيعي: ' + range;
+}
+
+/* ===== حاسبة BMI ===== */
+function svCalcBmi(){
+  var h = Number(document.getElementById('svBmiHeight').value);
+  var w = Number(document.getElementById('svBmiWeight').value);
+  var box = document.getElementById('svBmiRes');
+  var mark = document.getElementById('svBmiMark');
+  if(!h || !w || h < 60 || w < 10){ box.className = 'sv-result-box warn'; box.innerHTML = '<b>أدخل الطول والوزن</b>'; return; }
+  var bmi = w / Math.pow(h / 100, 2);
+  var status, cls;
+  if(bmi < 18.5){ status = 'نقص في الوزن'; cls = 'warn'; }
+  else if(bmi < 25){ status = 'وزنك طبيعي'; cls = 'ok'; }
+  else if(bmi < 30){ status = 'زيادة في الوزن'; cls = 'warn'; }
+  else { status = 'سمنة'; cls = 'danger'; }
+  var pos = Math.max(0, Math.min(100, ((bmi - 14) / (40 - 14)) * 100));
+  mark.style.left = pos + '%';
+  box.className = 'sv-result-box ' + cls;
+  box.innerHTML = '<b>' + status + '</b>مؤشر كتلة الجسم: ' + bmi.toFixed(1) + ' — ' +
+    (cls === 'ok' ? 'استمر في الحفاظ على نمط صحي' : 'يُنصح بمراجعة أخصائي التغذية');
+}
+
+/* ===== حاسبة الحمل ===== */
+function svCalcPreg(){
+  var val = document.getElementById('svLmp').value;
+  var box = document.getElementById('svPregRes');
+  var ageEl = document.getElementById('svPregAge');
+  var triEl = document.getElementById('svPregTri');
+  var eduEl = document.getElementById('svPregEdu');
+  var mark = document.getElementById('svPregMark');
+  if(!val){ box.className = 'sv-result-box warn'; box.innerHTML = '<b>اختاري تاريخ أول يوم من آخر دورة</b>'; return; }
+  var lmp = new Date(val + 'T00:00:00');
+  if(isNaN(lmp.getTime())){ box.className = 'sv-result-box warn'; box.innerHTML = '<b>التاريخ غير صحيح</b>'; return; }
+  var msDays = 86400000;
+  var today = new Date(); today.setHours(0,0,0,0);
+  var diff = Math.round((today - lmp) / msDays);
+  var edu = new Date(lmp.getTime() + 280 * msDays);
+  var eduStr = String(edu.getDate()).padStart(2,'0') + ' / ' + String(edu.getMonth()+1).padStart(2,'0') + ' / ' + edu.getFullYear();
+  eduEl.textContent = eduStr;
+  if(diff < 0){
+    box.className = 'sv-result-box warn';
+    box.innerHTML = '<b>التاريخ في المستقبل</b>اختاري تاريخ أول يوم من آخر دورة شهرية سابقة.';
+    ageEl.textContent = '—'; triEl.textContent = ''; mark.style.left = '0%';
+    return;
+  }
+  if(diff > 294){
+    box.className = 'sv-result-box warn';
+    box.innerHTML = '<b>التاريخ قديم جدًا</b>مضى على التاريخ أكثر من 42 أسبوعًا — أدخلي تاريخ آخر دورة حديث لعرض عمر الحمل الحالي. تاريخ الولادة المتوقع المحسوب: ' + eduStr;
+    ageEl.textContent = '—'; triEl.textContent = ''; mark.style.left = '100%';
+    return;
+  }
+  var weeks = Math.floor(diff / 7);
+  var tri = weeks < 13 ? 'الثلث الأول' : (weeks < 28 ? 'الثلث الثاني' : 'الثلث الثالث');
+  ageEl.textContent = weeks + ' أسبوع';
+  triEl.textContent = tri;
+  mark.style.left = Math.max(0, Math.min(100, (weeks / 40) * 100)) + '%';
+  box.className = 'sv-result-box ' + (weeks > 36 ? 'warn' : 'ok');
+  box.innerHTML = '<b>عمر الحمل: ' + weeks + ' أسبوع</b>' + tri + ' · الولادة المتوقعة: ' + eduStr;
+}
+</script>
+
+
+<!-- ===== الفوتر ===== -->
+<footer class="site">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-about">
+        <span class="flogo"><img src="assets/logo.png" alt="مستشفى الدكتور عبدالوهاب عجلان"></span>
+        <b>مستشفى الدكتور عبدالوهاب عجلان التخصصي</b>
+        <p>مستشفى تخصصي في صنعاء يقدّم رعاية طبية متكاملة على مدار الساعة، بعيادات تخصصية ومختبر وأشعة مقطعية وصيدلية داخلية.</p>
+        <div class="f-social">
+          <a href="https://wa.me/967777947999?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" aria-label="واتساب"><svg class="ic"><use href="#i-wa"/></svg></a>
+          <a href="https://www.facebook.com/drabdalwhabajlan" target="_blank" rel="noopener" aria-label="فيسبوك"><svg class="ic"><use href="#i-fb"/></svg></a>
+          <a href="https://www.instagram.com/dr.abdulwahab.ajlan.hospital/" target="_blank" rel="noopener" aria-label="إنستغرام"><svg class="ic"><use href="#i-ig"/></svg></a>
+          <a href="mailto:mstshfyaldktwrbdalwhabjlan@gmail.com" aria-label="البريد الإلكتروني"><svg class="ic"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>أقسامنا الطبية</h4>
+        <ul>
+          <li><a href="departments.html#emergency">الطوارئ 24 ساعة</a></li>
+          <li><a href="departments.html#cardiology">الباطنية والقلب</a></li>
+          <li><a href="departments.html#pediatrics">الأطفال والحضانة</a></li>
+          <li><a href="departments.html#maternity">النساء والولادة</a></li>
+          <li><a href="departments.html#surgery">الجراحة والمناظير</a></li>
+          <li><a href="departments.html#orthopedics">العظام والمفاصل</a></li>
+          <li><a href="departments.html#lab">المختبرات</a></li>
+          <li><a href="departments.html#ct">الأشعة المقطعية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="blood.html">بنك الدم الإلكتروني</a></li>
+          <li><a href="about.html">عن المستشفى</a></li>
+          <li><a href="doctors.html">الأطباء</a></li>
+          <li><a href="packages.html">الباقات الصحية</a></li>
+          <li><a href="pharmacy.html">الصيدلية الإلكترونية</a></li>
+          <li><a href="telemedicine.html">استشارة فيديو</a></li>
+          <li><a href="news.html">الأخبار والمقالات</a></li>
+          <li><a href="reviews.html">آراء المرضى</a></li>
+          <li><a href="faq.html">الأسئلة الشائعة</a></li>
+          <li><a href="calculators.html">حاسبات صحية ذكية</a></li>
+          <li><a href="emergency.html">الطوارئ LIVE</a></li>
+          <li><a href="ask-doctor.html">اسأل الطبيب</a></li>
+          <li><a href="accreditations.html">الشهادات والاعتمادات</a></li>
+          <li><a href="subscribe.html">النشرة الصحية</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="admin.html">لوحة تحكم الإدارة</a></li>
+        
+
+          <li><a href="patient-portal.html">بوابة المريض</a></li>
+
+          <li><a href="services.html">خدمات ذكية</a></li>
+
+          <li><a href="tour.html">جولة افتراضية 360°</a></li></ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul class="f-contact">
+          <li><svg class="ic"><use href="#i-phone"/></svg><span class="hot">777947999</span></li>
+          <li><svg class="ic"><use href="#i-phone"/></svg><span>01/310004 · 777881217</span></li>
+          <li><svg class="ic"><use href="#i-phone"/></svg><span>785050912 · 774997893</span></li>
+          <li><svg class="ic"><use href="#i-pin"/></svg><span>صنعاء - الحصبة - شارع التلفزيون - جوار يمن موبايل - تقاطع شارع الثلاثين</span></li>
+          <li><svg class="ic"><use href="#i-clock"/></svg><span>الطوارئ 24 ساعة · العيادات: السبت - الخميس 9 ص - 9 م</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span data-year>2026</span> مستشفى الدكتور عبدالوهاب عجلان — جميع الحقوق محفوظة</span>
+      <span>نسخة عرض للتصميم — صُممت بواسطة كريتيف ميديا 773201030</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== الأزرار العائمة ===== -->
+<a class="float-wa" href="https://wa.me/967777947999?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" aria-label="واتساب"><svg class="ic"><use href="#i-wa"/></svg></a>
+<a class="float-call" href="tel:777947999" aria-label="اتصل بنا"><svg class="ic"><use href="#i-phone"/></svg></a>
+
+<script src="assets/app.js"></script>
+</body>
+</html>
