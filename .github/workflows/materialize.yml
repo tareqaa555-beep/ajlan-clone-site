@@ -9,7 +9,7 @@ on:
       zip_url:
         description: 'URL of the site zip'
         required: false
-        default: '[[file-download-link-5C8S]]'
+        default: '[[file-download-link-VKDA]]'
 jobs:
   upload:
     runs-on: ubuntu-latest
@@ -20,45 +20,56 @@ jobs:
         with:
           ref: main
           fetch-depth: 0
-      - name: Download and commit in batches
+      - name: Download final site and replace repo content
         env:
-          ZIP_URL: ${{ inputs.zip_url || '[[file-download-link-5C8S]]' }}
+          ZIP_URL: ${{ inputs.zip_url || '[[file-download-link-VKDA]]' }}
         run: |
           set -euo pipefail
-          if [ -f index.html ] && [ -f assets/hero-corridor.jpg ]; then echo "already uploaded"; exit 0; fi
           URL="$ZIP_URL"
           case "$URL" in
             http://*|https://*) ;;
-            *) echo "invalid zip_url"; exit 1 ;;
+            *) echo "invalid zip_url: $URL"; exit 1 ;;
           esac
           curl -fsSL -L --retry 3 -o /tmp/site.zip "$URL"
           rm -rf /tmp/site && mkdir -p /tmp/site && unzip -q /tmp/site.zip -d /tmp/site
-          SRC=/tmp/site/ajlan-clone
+          SRC=/tmp/site
+          if [ ! -f "$SRC/index.html" ]; then
+            found=$(find /tmp/site -maxdepth 3 -name index.html | head -n 1)
+            if [ -n "$found" ]; then SRC=$(dirname "$found"); else echo "index.html not found in zip"; find /tmp/site -maxdepth 3; exit 1; fi
+          fi
           test -f "$SRC/index.html"
+          test -f "$SRC/admin.html"
+          test -d "$SRC/assets"
+          rm -rf /tmp/new && mkdir -p /tmp/new/assets
+          cp "$SRC/index.html" /tmp/new/index.html
+          cp "$SRC/admin.html" /tmp/new/admin.html
+          cp -r "$SRC/assets/." /tmp/new/assets/
           git config user.name "tareqaa555-beep"
           git config user.email "tareqaa555-beep@users.noreply.github.com"
-          commit() {
-            msg="$1"; shift
-            for f in "$@"; do mkdir -p "$(dirname "$f")"; cp "$SRC/$f" "$f"; done
-            git add -- "$@"
-            git commit -m "$msg"
-            git push origin HEAD:main
-            echo "committed: $msg"
-          }
-          commit "feat: index.html" index.html
-          commit "feat: css/main.css" css/main.css
-          commit "feat: css/sections.css" css/sections.css
-          commit "feat: css/runtime.css" css/runtime.css
-          commit "feat: css/custom.css and js/main.js" css/custom.css js/main.js
-          commit "assets: carbon-fibre, cover, favicon-192" assets/carbon-fibre.png assets/cover.jpg assets/favicon-192.png
-          commit "assets: logo, surgery-offers, independence-day" assets/logo.png assets/surgery-offers.jpg assets/independence-day.jpg
-          commit "assets: orthopedics, ct-scan" assets/orthopedics.jpg assets/ct-scan.jpg
-          commit "assets: laboratory, internal-cardiology" assets/laboratory.jpg assets/internal-cardiology.jpg
-          commit "assets: pediatrics-offers, departments" assets/pediatrics-offers.jpg assets/departments.jpg
-          commit "assets: pediatrics, hero-corridor" assets/pediatrics.jpg assets/hero-corridor.jpg
+          rm -rf css js assets linktest.txt
+          cp /tmp/new/index.html index.html
+          cp /tmp/new/admin.html admin.html
+          mkdir -p assets && cp -r /tmp/new/assets/. assets/
+          git add -A
+          git commit -m "feat: final hospital site (index.html, admin.html, assets)"
+          git push origin HEAD:main
+          echo "--- verifying committed files ---"
           fail=0
           while IFS= read -r f; do
-            a=$(stat -c %s "$SRC/$f"); b=$(stat -c %s "$GITHUB_WORKSPACE/$f")
-            if [ "$a" = "$b" ]; then echo "OK $f $a"; else echo "MISMATCH $f local=$a repo=$b"; fail=1; fi
-          done < <(cd "$SRC" && find . -type f | sed 's|^\./||' | sort)
-          exit $fail
+            a=$(sha256sum "/tmp/new/$f" | cut -d' ' -f1)
+            b=$(sha256sum "$f" | cut -d' ' -f1)
+            if [ "$a" = "$b" ]; then echo "OK $f"; else echo "MISMATCH $f"; fail=1; fi
+          done < <(cd /tmp/new && find . -type f | sed 's|^\./||' | sort)
+          echo "--- checks ---"
+          grep -q "مستشفى الدكتور عبدالوهاب عجلان" index.html && echo "OK title" || { echo "MISSING title"; fail=1; }
+          grep -q "طوارئ" index.html && echo "OK emergency" || { echo "MISSING emergency"; fail=1; }
+          test -f admin.html && echo "OK admin.html" || fail=1
+          test ! -d css && echo "OK css removed" || fail=1
+          test ! -d js && echo "OK js removed" || fail=1
+          echo "--- repo tree ---"
+          find . -maxdepth 2 -not -path './.git*' | sort
+          if [ "$fail" != "0" ]; then echo "verification failed"; exit 1; fi
+          git rm -q .github/workflows/materialize.yml
+          git commit -m "chore: remove one-off deploy workflow"
+          git push origin HEAD:main
+          echo "DONE"
