@@ -622,127 +622,18 @@
   .ajlan-hero-v11 .th9-nav:hover:not(:disabled) { transform: none; }
 }
 
-/* ============================================================
-   تكييف السلايدر داخل عمود الهيرو في ajlan-index
-   ============================================================ */
-.ajlan-hero-v9 .th9-nav svg { width: 18px; height: 18px; }
-.ajlan-hero-v9 .th9-play svg { width: 15px; height: 15px; }
 
-.hero-visual--slider { padding: 0; }
-.hero-visual--slider::before { display: none; }
-
-.hero-visual .ajlan-hero-v9 {
-  border-radius: 34px;
-  box-shadow: 0 24px 60px rgba(11, 61, 145, 0.18);
-}
-
-.hero-visual .ajlan-hero-v9 .th9-container {
-  width: 100%;
-  max-width: 100%;
-  padding: clamp(18px, 2vw, 28px) clamp(14px, 1.8vw, 24px) clamp(14px, 1.6vw, 20px);
-}
-
-.hero-visual .ajlan-hero-v9 .th9-grid {
-  grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: "photo" "story";
-  gap: 14px;
-  min-height: 0;
-}
-
-.hero-visual .ajlan-hero-v9 .th9-visual {
-  width: min(100%, 340px);
-}
-
-.hero-visual .ajlan-hero-v9 .th9-editorial { padding-block: 0; }
-
-.hero-visual .ajlan-hero-v9 .th9-edition-marker {
-  padding: 6px 13px;
-  font-size: 12px;
-}
-
-.hero-visual .ajlan-hero-v9 .th9-story-glass {
-  margin-top: 8px;
-  max-width: 100%;
-  padding: 14px 16px;
-  border-radius: 22px;
-}
-
-.hero-visual .ajlan-hero-v9 .th9-story-stack { min-height: 88px; }
-
-.hero-visual .ajlan-hero-v9 .th9-headline {
-  font-size: clamp(1.22rem, 1.9vw, 1.68rem);
-  line-height: 1.3;
-}
-
-.hero-visual .ajlan-hero-v9 .th9-desc-block { margin-top: 8px; max-width: 100%; }
-
-.hero-visual .ajlan-hero-v9 .th9-description {
-  font-size: 0.84rem;
-  line-height: 1.65;
-}
-
-.hero-visual .ajlan-hero-v9 .th9-expand {
-  font-size: 0.78rem;
-  padding: 4px 2px;
-}
-
-.hero-visual .ajlan-hero-v9 .th9-graphic-signature { display: none; }
-
-.hero-visual .ajlan-hero-v9 .th9-dock {
-  width: min(100%, 330px);
-  margin-top: 10px;
-  border-radius: 16px;
-}
-
-.hero-visual .ajlan-hero-v9 .th9-dock-row {
-  min-height: 46px;
-  padding: 6px 8px 7px;
-}
-
-.hero-visual .ajlan-hero-v9 .th9-nav {
-  flex-basis: 33px;
-  width: 33px;
-  height: 33px;
-  border-radius: 11px;
-}
-
-.hero-visual .ajlan-hero-v9 .th9-dot { flex-basis: 16px; width: 16px; height: 31px; }
-.hero-visual .ajlan-hero-v9 .th9-dot.is-current { flex-basis: 23px; width: 23px; }
-.hero-visual .ajlan-hero-v9 .th9-count { font-size: 11px; }
-.hero-visual .ajlan-hero-v9 .th9-count strong { font-size: 12px; }
-
-@media (max-width: 1080px) {
-  .hero-visual .ajlan-hero-v9 .th9-visual { width: min(100%, 420px); }
-}
-
+/* ===== السلايدر بعرض كامل تحت الهيرو (بنسخته الأصلية من نموذج طيبة) ===== */
+.hero-slider-wrap { position: relative; z-index: 2; margin: -34px 0 6px; }
+.hero-slider-wrap .wrap { padding-inline: 16px; }
+.hero-slider-wrap .ajlan-hero-v9 { border-radius: 34px; box-shadow: 0 26px 60px rgba(2,10,42,.35); background: radial-gradient(circle at 85% 15%, rgba(212,175,55,.25), transparent 40%), radial-gradient(circle at 10% 90%, rgba(14,165,233,.35), transparent 40%), linear-gradient(135deg, #020A2A 0%, #0B3D91 45%, #071A4A 100%); }
+.hero-slider-wrap .ajlan-hero-v9 .th9-story-glass { background: linear-gradient(127deg, rgba(255,255,255,.92), rgba(255,255,255,.78)); }
+.hero-slider-wrap .ajlan-hero-v9 .th9-edition-marker { background: rgba(255,255,255,.92); color: #0b3d91; }
+.hero-slider-wrap .ajlan-hero-v9 .th9-dock { background: linear-gradient(134deg, rgba(255,255,255,.92), rgba(222,239,249,.8)); }
+.hero-slider-wrap .ajlan-hero-v9 .th9-title-main { color: #0b2f6b; }
+@media (max-width: 900px) { .hero .hero-grid { grid-template-columns: 1fr; } }
 @media (max-width: 767px) {
-  .hero-visual .ajlan-hero-v9 { border-radius: 26px; }
-  .hero-visual .ajlan-hero-v9 .th9-visual { width: min(100%, 380px); }
-  .hero-visual .ajlan-hero-v9 .th9-story-stack { min-height: 96px; }
-  .hero-visual .ajlan-hero-v9 .th9-headline { font-size: clamp(1.35rem, 5.6vw, 1.95rem); }
-  .hero-visual .ajlan-hero-v9 .th9-description { font-size: clamp(0.84rem, 3.3vw, 0.95rem); }
-  .hero-visual .ajlan-hero-v9 .th9-dock { width: min(100%, 360px); }
+  .hero-slider-wrap { margin-top: -18px; }
+  .hero-slider-wrap .ajlan-hero-v9 { border-radius: 24px; }
+  .hero-slider-wrap .ajlan-hero-v9 .th9-visual { width: min(100%, 465px); }
 }
-.hero-visual--slider { min-width: 0; }
-.hero-visual .ajlan-hero-v9 { max-width: 100%; }
-
-/* ===== إصلاح عرض السلايدر في هيرو عجلان (جوال) ===== */
-@media (max-width: 767px) {
-  .hero-visual .ajlan-hero-v9 { padding: 0 !important; }
-  .hero-visual .ajlan-hero-v9 .th9-grid { grid-template-columns: 1fr !important; grid-template-areas: "photo" "story" !important; gap: 10px !important; }
-  .hero-visual .ajlan-hero-v9 .th9-visual { width: 100% !important; max-width: 100% !important; aspect-ratio: 4 / 3 !important; }
-  .hero-visual .ajlan-hero-v9 .th9-editorial { padding: 0 !important; }
-  .hero-visual .ajlan-hero-v9 .th9-story-glass { max-width: 100% !important; width: 100% !important; margin-top: 0 !important; padding: 14px 16px !important; border-radius: 20px !important; }
-  .hero-visual .ajlan-hero-v9 .th9-headline { font-size: 20px !important; line-height: 1.45 !important; }
-  .hero-visual .ajlan-hero-v9 .th9-description { display: none !important; }
-  .hero-visual .ajlan-hero-v9 .th9-expand { margin-top: 8px !important; font-size: 13px !important; }
-  .hero-visual .ajlan-hero-v9 .th9-dock { width: 100% !important; max-width: 100% !important; margin-top: 10px !important; }
-  .hero-visual .ajlan-hero-v9 .th9-dock-row { min-height: 44px !important; justify-content: space-between !important; padding: 6px 10px !important; }
-  .hero-visual .ajlan-hero-v9 .th9-dots { max-width: none !important; justify-content: center !important; }
-  .hero-visual .ajlan-hero-v9 .th9-image-corner { top: 10px !important; left: 10px !important; transform: scale(.86) !important; }
-}
-
-/* ===== خلفية السلايدر: أزرق داكن بلمسة ذهبي ===== */
-.hero-visual .ajlan-hero-v9 { background: radial-gradient(circle at 85% 15%, rgba(212,175,55,.25), transparent 40%), radial-gradient(circle at 10% 90%, rgba(14,165,233,.35), transparent 40%), linear-gradient(135deg, #020A2A 0%, #0B3D91 45%, #071A4A 100%); border-radius: 30px; padding: 18px !important; box-shadow: 0 24px 60px rgba(2,10,42,.35); }
-.hero-visual .ajlan-hero-v9 .th9-ambient, .hero-visual .ajlan-hero-v9 .th11-ambient-photo, .hero-visual .ajlan-hero-v9 .th10-sky-beams, .hero-visual .ajlan-hero-v9 .th9-digital-texture, .hero-visual .ajlan-hero-v9 .th9-bottom-light { opacity: .25; }
-@media (max-width: 767px) { .hero-visual .ajlan-hero-v9 { padding: 12px !important; border-radius: 24px; } }
