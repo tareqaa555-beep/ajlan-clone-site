@@ -1320,3 +1320,7 @@ footer.site .f-contact .ic { flex: 0 0 auto; margin-top: 4px; }
 footer.site .f-bottom { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-top: 26px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); font-size: 13px; }
 @media (max-width: 900px) { footer.site .f-grid { grid-template-columns: 1fr 1fr; } }
 @media (max-width: 560px) { footer.site .f-grid { grid-template-columns: 1fr; gap: 20px; } footer.site .f-bottom { flex-direction: column; text-align: center; } }
+
+/* ===== إصلاح قائمة الجوال: تمرير وعدم اختفاء الروابط ===== */
+#mobileMenu.open{display:block;max-height:calc(100vh - 70px);overflow-y:auto;-webkit-overflow-scrolling:touch;position:absolute;left:0;right:0;top:100%;z-index:200;box-shadow:0 18px 40px rgba(2,10,42,.18)}
+@media (max-width:900px){header.site{position:sticky}header.site .wrap{position:relative}#mobileMenu a{padding:12px 6px}}
