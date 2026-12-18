@@ -104,3 +104,33 @@ reviews/{id}      : name, rating (1-5), text, published, createdAt
 blood/stock       : كميات لكل فصيلة "O+".."AB-" + updatedAt
 blood/donors      : items[{name, phone, type, area}] + updatedAt
 posts/{id}        : title, body, date (اختياري — تظهر في قسم الأخبار بالموقع إن وجدت)
+
+
+----------------------------------------------------------
+مجموعات الصفحات الداخلية الجديدة (17 ديسمبر 2026)
+----------------------------------------------------------
+questions/{id}   : name, phone, dept, doctor, question, hasAttachment,
+                   status («جديد»), source, createdAt   — من صفحة «اسأل الطبيب»
+messages/{id}    : name, phone, subject, message, status («جديد»),
+                   source, createdAt   — من نموذج «تواصل معنا»
+subscribers/{id} : email, source, createdAt   — من «النشرة الصحية»
+
+قواعد مقترحة للقسم (أ) — إضافة عامة (إنشاء فقط، قراءة إدارية):
+    match /questions/{id} {
+      allow create: if request.resource.data.keys().hasAll(['name','phone','question'])
+                    && request.resource.data.question.size() <= 1000;
+      allow read, update, delete: if signedIn();
+    }
+    match /messages/{id} {
+      allow create: if request.resource.data.keys().hasAll(['name','phone','message'])
+                    && request.resource.data.message.size() <= 2000;
+      allow read, update, delete: if signedIn();
+    }
+    match /subscribers/{id} {
+      allow create: if request.resource.data.keys().hasAll(['email'])
+                    && request.resource.data.email.size() <= 150;
+      allow read, update, delete: if signedIn();
+    }
+
+ملاحظة: عند تعذر الكتابة إلى Firestore (لم تُنشر القواعد أو لا إنترنت) تعمل
+الصفحات بالبديل: تُفتح رسالة واتساب بنفس بيانات النموذج بدل حفظها.

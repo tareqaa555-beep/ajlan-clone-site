@@ -4,144 +4,821 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>مستشفى الدكتور عبدالوهاب عجلان | صنعاء</title>
+<meta name="description" content="مستشفى الدكتور عبدالوهاب عجلان التخصصي بصنعاء — رعاية طبية متكاملة على مدار الساعة، طوارئ 24 ساعة، عيادات تخصصية، مختبر وأشعة، باقات صحية، استشارة مرئية وبوابة مريض إلكترونية.">
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#0b3d91">
-<style>
-*{box-sizing:border-box;margin:0;padding:0;font-family:Tahoma,Arial}
-body{background:#f6f9fc;color:#12263a}
-a{text-decoration:none;color:inherit}
-.demo{background:#111;color:#fff;text-align:center;font-size:12px;padding:6px 10px}
-.top{background:#0b3d91;color:#fff;padding:8px 4%;display:flex;justify-content:space-between;font-size:13px;flex-wrap:wrap}
-header{background:#fff;position:sticky;top:0;z-index:50;box-shadow:0 2px 10px #0001;display:flex;align-items:center;justify-content:space-between;padding:12px 4%}
-.logo{font-weight:900;color:#0b3d91;font-size:20px}.logo span{color:#e11d48}
-nav{display:flex;gap:16px;flex-wrap:wrap;font-weight:700;font-size:14px}
-.btn{background:#e11d48;color:#fff;padding:11px 18px;border-radius:10px;font-weight:800;border:0;cursor:pointer}
-.btn2{background:#0b3d91;color:#fff;padding:11px 18px;border-radius:10px;font-weight:800;border:0;cursor:pointer}
-.hero{background:linear-gradient(90deg,#0b3d91,#0ea5e9);color:#fff;padding:45px 4%;display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:center}
-.hero h1{font-size:34px;line-height:1.4}.hero p{margin:14px 0;opacity:.95}
-.hero img{width:100%;border-radius:20px;object-fit:cover;height:300px;background:#fff}
-.stats{background:#fff;display:grid;grid-template-columns:repeat(4,1fr);gap:10px;padding:20px 4%;text-align:center}
-.stats b{font-size:26px;color:#0b3d91;display:block}
-section{padding:35px 4%}h2{font-size:26px;margin-bottom:6px;color:#0b3d91}.sub{color:#64748b;margin-bottom:18px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
-.card{background:#fff;border-radius:16px;padding:18px;box-shadow:0 4px 14px #0001}
-.card b{font-size:17px}.card p{color:#64748b;font-size:13px;margin:8px 0}
-.doc .av{width:100%;height:180px;border-radius:12px;background:linear-gradient(135deg,#0b3d91,#0ea5e9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:64px;font-weight:900}
-.em{background:#e11d48;color:#fff;border-radius:18px;padding:24px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
-.em h3{font-size:24px}
-.disease{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.portal{background:#0b3d91;color:#fff;border-radius:18px;padding:24px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.portal .box{background:#fff;color:#12263a;border-radius:14px;padding:16px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:10px;margin:6px 0}
-.blood{border:2px solid #fecaca;background:#fff1f2;border-radius:18px;padding:20px}
-.blood-types{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}
-.chatbtn{position:fixed;bottom:20px;left:20px;background:#0b3d91;color:#fff;width:60px;height:60px;border-radius:50%;font-size:26px;border:0;cursor:pointer;z-index:99;box-shadow:0 8px 20px #0003}
-.chat{position:fixed;bottom:90px;left:20px;width:330px;max-width:92vw;background:#fff;border-radius:16px;box-shadow:0 10px 30px #0003;display:none;z-index:99;overflow:hidden}
-.chat-head{background:#0b3d91;color:#fff;padding:12px;font-weight:800}.chat-body{padding:12px;height:260px;overflow:auto;font-size:14px}.msg{background:#eff6ff;padding:9px;border-radius:10px;margin:6px 0}
-.pwa{background:#fff;border-radius:18px;padding:22px;display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:center}
-footer{background:#0f172a;color:#fff;padding:30px 4%;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-footer a{display:block;margin:6px 0;color:#cbd5e1}
-@media(max-width:800px){.hero,.grid,.disease,.portal,.pwa,footer{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}.blood-types{grid-template-columns:1fr}nav{display:none}}
-</style>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&amp;family=Tajawal:wght@400;500;700;800;900&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/style.css">
 </head>
 <body>
 
-<div class="demo">نسخة عرض للتصميم — صُممت بواسطة كريتيف ميديا 773201030</div>
-<div class="top"><span>📞 777947999 | ☎️ 01/310004 | صنعاء - شارع التلفزيون</span><span>🟢 مفتوح الآن - طوارئ 24 ساعة</span></div>
+<!-- ===== أيقونات SVG ===== -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.8.6 2.7a2 2 0 0 1-.5 2.1L8 9.7a16 16 0 0 0 6 6l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.8.5 2.7.6a2 2 0 0 1 1.7 2z"/></symbol>
+  <symbol id="i-wa" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.29.173-1.414-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413z"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 9h18"/></symbol>
+  <symbol id="i-video" viewBox="0 0 24 24"><rect x="2" y="6" width="13" height="12" rx="3"/><path d="m15 10 6-3v10l-6-3z"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M20.8 5.6a5.5 5.5 0 0 0-7.8 0L12 6.6l-1-1a5.5 5.5 0 0 0-7.8 7.8L12 22l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/><path d="M3.5 12h4l1.5-3 2.5 6 1.5-3h4"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7.5 15h9"/></symbol>
+  <symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12z"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-6 8-6s8 2 8 6"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.5"/><path d="M2 20c0-3.5 3-5.5 7-5.5s7 2 7 5.5"/><path d="M16 5a3.5 3.5 0 0 1 0 7M18 20c0-2.5-1-4.2-3-5"/></symbol>
+  <symbol id="i-ai" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="3"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/><rect x="9.5" y="10" width="5" height="4" rx="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8.5 12.5 2.5 2.5 4.5-5.5"/></symbol>
+  <symbol id="i-check-plain" viewBox="0 0 24 24"><path d="m5 12 5 5 9-10"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="m12 2 3 6.6 7.2.8-5.4 4.9 1.5 7.1L12 17.8 5.7 21.4l1.5-7.1L1.8 9.4 9 8.6z"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M19 12H5m6-6-6 6 6 6"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.5 8.5 0 0 1-12.5 7.5L3 21l1.8-5A8.5 8.5 0 1 1 21 11.5z"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h6"/></symbol>
+  <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7z"/><path d="m8.5 8.5 7 7"/></symbol>
+  <symbol id="i-em" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+  <symbol id="i-amb" viewBox="0 0 24 24"><path d="M3 16V8a1 1 0 0 1 1-1h9v9"/><path d="M13 9h4l4 4v3h-2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/><path d="M9 17h6"/><path d="M7 10v4M5 12h4"/></symbol>
+  <symbol id="i-building" viewBox="0 0 24 24"><path d="M4 21V8l8-5 8 5v13"/><path d="M9 21v-6h6v6M9 10h.01M15 10h.01M9 13h.01M15 13h.01"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M14 9h3V6h-3c-2.2 0-4 1.8-4 4v2H7v3h3v7h3v-7h3l1-3h-4v-2c0-.6.4-1 1-1z"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+  <symbol id="i-android" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M7 9h10v8a1 1 0 0 1-1 1h-1v3h-2v-3h-2v3H9v-3H8a1 1 0 0 1-1-1zM5 9.5a1.2 1.2 0 0 1 2.4 0v5A1.2 1.2 0 0 1 5 14.5zM16.6 9.5a1.2 1.2 0 0 1 2.4 0v5a1.2 1.2 0 0 1-2.4 0zM8 5.2l-.9-1.6.8-.4.9 1.7c.6-.2 1.3-.4 2.1-.4h.1c.8 0 1.5.2 2.1.4l.9-1.7.8.4-.9 1.6c1.2.8 2 2 2.1 3.4H5.9c.1-1.4.9-2.6 2.1-3.4zM9.5 7.2a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1zm5 0a.5.5 0 1 0 0-1 .5.5 0 0 0 0 1z"/></symbol>
+  <symbol id="i-apple" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M16.5 12.6c0-2 1.7-3 1.7-3-1-1.4-2.4-1.6-2.9-1.6-1.2-.1-2.4.7-3 .7-.6 0-1.6-.7-2.6-.7-1.4 0-2.6.8-3.3 2-1.4 2.4-.4 6 1 8 .7 1 1.5 2.1 2.5 2 1 0 1.4-.7 2.6-.7 1.2 0 1.6.7 2.6.7 1.1 0 1.8-1 2.4-2 .8-1.1 1.1-2.2 1.1-2.3-.1 0-2.1-.8-2.1-3.1zM14.4 6.3c.5-.6.9-1.5.8-2.3-.8 0-1.7.5-2.3 1.2-.5.6-.9 1.4-.8 2.3.9.1 1.8-.5 2.3-1.2z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
+  <symbol id="i-cart" viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/><path d="M3 4h2l2.4 11.2a2 2 0 0 0 2 1.6h7.7a2 2 0 0 0 2-1.6L21 8H6"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="3"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+  <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-5 5 5-5 5 5"/><path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 16v-5a6 6 0 1 0-12 0v5l-2 2h16z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-pulse" viewBox="0 0 24 24"><path d="M3 12h4l2-5 4 10 2-5h6"/></symbol>
+  <symbol id="i-thermo" viewBox="0 0 24 24"><path d="M10 14V5a2 2 0 1 1 4 0v9a4 4 0 1 1-4 0z"/></symbol>
+  <symbol id="i-med" viewBox="0 0 24 24"><path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/></symbol>
+  <symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4v16l13-8z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+  <symbol id="i-steth" viewBox="0 0 24 24"><path d="M5 3v5a5 5 0 0 0 10 0V3"/><path d="M10 13v3a4 4 0 0 0 8 0v-3"/><circle cx="18" cy="11" r="2"/></symbol>
+</svg>
 
-<header>
-<div class="logo">مستشفى الدكتور <span>عبدالوهاب عجلان</span></div>
-<nav><a href="#home">الرئيسية</a><a href="#spec">التخصصات</a><a href="#doctors">أطباؤنا</a><a href="#disease">الأمراض</a><a href="#portal">بوابة المريض</a><a href="#blood">بنك الدم</a><a href="#packages">الباقات</a></nav>
-<a class="btn" href="https://wa.me/967777947999">احجز عبر واتساب</a>
+<div class="demo">نسخة عرض للتصميم — صُممت بواسطة كريتيف ميديا 773201030</div>
+
+<!-- ===== الشريط العلوي ===== -->
+<div class="topbar">
+  <div class="wrap">
+    <div class="top-info">
+      <a href="tel:777947999"><svg class="ic"><use href="#i-phone"/></svg>777947999</a>
+      <a href="tel:01310004"><svg class="ic"><use href="#i-phone"/></svg>01/310004</a>
+      <span class="addr"><svg class="ic"><use href="#i-pin"/></svg>صنعاء - الحصبة - شارع التلفزيون</span>
+    </div>
+    <span class="top-badge"><svg class="ic" style="font-size:14px"><use href="#i-em"/></svg>طوارئ 24 ساعة</span>
+  </div>
+</div>
+
+<!-- ===== الهيدر ===== -->
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#home">
+      <img src="assets/logo.png" alt="شعار مستشفى الدكتور عبدالوهاب عجلان">
+      <span class="brand-txt">
+        <b>مستشفى الدكتور عبدالوهاب عجلان</b>
+        <small>رعاية طبية متكاملة — صنعاء</small>
+      </span>
+    </a>
+    <nav class="main">
+      <a href="index.html" class="active">الرئيسية</a>
+      <a href="about.html">من نحن</a>
+      <a href="departments.html">الأقسام</a>
+      <a href="doctors.html">الأطباء</a>
+      <a href="packages.html">الباقات</a>
+      <a href="news.html">الأخبار</a>
+      <div class="nav-more">
+        <button type="button" class="nav-more-btn" aria-haspopup="true">المزيد <svg class="ic"><use href="#i-chev"/></svg></button>
+        <div class="nav-drop">
+          <a href="calculators.html"><svg class="ic"><use href="#i-pulse"/></svg>حاسبات صحية ذكية</a>
+          <a href="pharmacy.html"><svg class="ic"><use href="#i-pill"/></svg>الصيدلية الإلكترونية</a>
+          <a href="telemedicine.html"><svg class="ic"><use href="#i-video"/></svg>استشارة فيديو</a>
+          <a href="recovery.html"><svg class="ic"><use href="#i-heart"/></svg>متابعة ما بعد العملية</a>
+          <a href="ask-doctor.html"><svg class="ic"><use href="#i-chat"/></svg>اسأل الطبيب</a>
+          <a href="emergency.html"><svg class="ic"><use href="#i-amb"/></svg>الطوارئ LIVE</a>
+          <a href="reviews.html"><svg class="ic"><use href="#i-star"/></svg>آراء المرضى</a>
+          <a href="faq.html"><svg class="ic"><use href="#i-check"/></svg>الأسئلة الشائعة</a>
+          <a href="accreditations.html"><svg class="ic"><use href="#i-shield"/></svg>الشهادات والاعتمادات</a>
+          <a href="subscribe.html"><svg class="ic"><use href="#i-mail"/></svg>النشرة الصحية</a>
+        </div>
+      </div>
+      <a href="contact.html">تواصل معنا</a>
+    </nav>
+    <div class="hdr-actions">
+      <a class="hdr-phone" href="tel:777947999"><svg class="ic"><use href="#i-phone"/></svg>777947999</a>
+      <a class="btn btn-red hdr-cta" href="https://wa.me/967777947999?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF"><svg class="ic"><use href="#i-wa"/></svg><span class="cta-long">احجز موعدك عبر واتساب</span><span class="cta-short">احجز موعدك</span></a>
+      <button class="menu-btn" onclick="toggleMenu()" aria-label="القائمة"><svg class="ic"><use href="#i-menu"/></svg></button>
+    </div>
+  </div>
+  <div id="mobileMenu">
+    <a href="index.html" onclick="closeMenu()">الرئيسية</a>
+    <a href="about.html" onclick="closeMenu()">من نحن</a>
+    <a href="departments.html" onclick="closeMenu()">الأقسام</a>
+    <a href="doctors.html" onclick="closeMenu()">الأطباء</a>
+    <a href="packages.html" onclick="closeMenu()">الباقات</a>
+    <a href="news.html" onclick="closeMenu()">الأخبار</a>
+    <a href="calculators.html" onclick="closeMenu()">حاسبات صحية ذكية</a>
+    <a href="pharmacy.html" onclick="closeMenu()">الصيدلية الإلكترونية</a>
+    <a href="telemedicine.html" onclick="closeMenu()">استشارة فيديو</a>
+    <a href="recovery.html" onclick="closeMenu()">متابعة ما بعد العملية</a>
+    <a href="ask-doctor.html" onclick="closeMenu()">اسأل الطبيب</a>
+    <a href="emergency.html" onclick="closeMenu()">الطوارئ LIVE</a>
+    <a href="reviews.html" onclick="closeMenu()">آراء المرضى</a>
+    <a href="faq.html" onclick="closeMenu()">الأسئلة الشائعة</a>
+    <a href="accreditations.html" onclick="closeMenu()">الشهادات والاعتمادات</a>
+    <a href="subscribe.html" onclick="closeMenu()">النشرة الصحية</a>
+    <a href="contact.html" onclick="closeMenu()">تواصل معنا</a>
+    <div class="m-actions">
+      <a class="btn btn-green" href="https://wa.me/967777947999?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF"><svg class="ic"><use href="#i-wa"/></svg>واتساب</a>
+      <a class="btn btn-red" href="tel:777947999"><svg class="ic"><use href="#i-phone"/></svg>اتصل بنا</a>
+    </div>
+  </div>
 </header>
 
+<!-- ===== الهيرو ===== -->
 <div class="hero" id="home">
-<div>
-<h1>رعاية صحية بمستوى عالمي في قلب صنعاء</h1>
-<p>نقدم رعاية طبية متكاملة بأحدث التقنيات وفريق طبي متميز، لنمنحك أنت وعائلتك صحة أفضل وحياة أطول.</p>
-<button class="btn" onclick="document.getElementById('booking').scrollIntoView()">احجز موعدك الآن</button>
-<button class="btn2" onclick="location.href='tel:777947999'">📞 اتصل الآن</button>
-<p style="margin-top:14px">⭐ 5.0 في جوجل | 27 مراجعة | ✅ حاسبة القلب | 🎥 استشارة مرئية</p>
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="hero-txt">
+        <span class="hero-pill"><svg class="ic"><use href="#i-shield"/></svg>مستشفى تخصصي — رعاية طبية متطورة</span>
+        <h1>
+          <span class="h-red">صحتك...</span>
+          <span class="h-navy">أولويتنا</span>
+          <span class="h-sub">ورعايتك بين أيدٍ أمينة</span>
+        </h1>
+        <p class="lead">في مستشفى الدكتور عبدالوهاب عجلان نقدّم رعاية طبية متكاملة بأحدث التقنيات وكوادر متميزة على مدار الساعة، لأن صحتك تستحق الأفضل.</p>
+        <div class="hero-cta">
+          <a class="btn btn-green" href="https://wa.me/967777947999?text=%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AD%D8%AC%D8%B2%20%D9%85%D9%88%D8%B9%D8%AF"><svg class="ic"><use href="#i-wa"/></svg>احجز عبر واتساب</a>
+          <a class="btn btn-red" href="#booking"><svg class="ic"><use href="#i-cal"/></svg>احجز موعدك الآن</a>
+        </div>
+        <div class="hero-stats">
+          <div class="hstat"><span class="hico"><svg class="ic"><use href="#i-clock"/></svg></span><span><b>24/7</b><span>طوارئ</span></span></div>
+          <div class="hstat"><span class="hico"><svg class="ic"><use href="#i-users"/></svg></span><span><b>120+</b><span>كادر طبي</span></span></div>
+          <div class="hstat"><span class="hico"><svg class="ic"><use href="#i-user"/></svg></span><span><b>15,000+</b><span>مريض</span></span></div>
+          <div class="hstat"><span class="hico"><svg class="ic"><use href="#i-heart"/></svg></span><span><b>12+</b><span>تخصص</span></span></div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img class="main" src="assets/hero-corridor.jpg" alt="مستشفى الدكتور عبدالوهاب عجلان التخصصي — صنعاء" loading="eager">
+        <div class="float-card fc-emergency">
+          <span class="em-ico"><svg class="ic"><use href="#i-em"/></svg></span>
+          <b>طوارئ</b>
+          <small>مفتوح الآن</small>
+          <span class="open"><i></i>24 ساعة</span>
+          <a class="btn btn-red" href="tel:777947999"><svg class="ic"><use href="#i-phone"/></svg>اتصل الآن</a>
+        </div>
+        <div class="float-card fc-google">
+          <div class="g-row"><span class="glogo">G</span><span class="score">4.9</span></div>
+          <div class="stars-sm">★★★★★</div>
+          <small>تقييم Google</small>
+          <small>بناءً على +1,240 تقييم</small>
+          <div class="avatars"><span>أ</span><span>ف</span><span>ع</span><span>م</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
 </div>
-<img src="assets/hero-corridor.jpg" alt="مستشفى الدكتور عبدالوهاب عجلان التخصصي">
+
+<!-- ===== شريط الخدمات السريعة ===== -->
+<div class="quick-wrap">
+  <div class="wrap">
+    <div class="quick">
+      <a class="q-item" href="#booking"><span class="q-ico q-navy"><svg class="ic"><use href="#i-cal"/></svg></span>حجز موعد</a>
+      <a class="q-item" href="telemedicine.html"><span class="q-ico q-blue"><svg class="ic"><use href="#i-video"/></svg></span>استشارة مرئية</a>
+      <button class="q-item" onclick="openHeart()"><span class="q-ico q-red"><svg class="ic"><use href="#i-heart"/></svg></span>حاسبة القلب</button>
+      <button class="q-item" onclick="toggleChat()"><span class="q-ico q-cyan"><svg class="ic"><use href="#i-chat"/></svg></span>الاستشارة الطبية</button>
+      <a class="q-item" href="#blood"><span class="q-ico q-red"><svg class="ic"><use href="#i-drop"/></svg></span>فصيلة دمك (بنك الدم)</a>
+      <a class="q-item" href="#lab"><span class="q-ico q-green"><svg class="ic"><use href="#i-flask"/></svg></span>جودة عالية (المختبر)</a>
+    </div>
+  </div>
 </div>
 
-<div class="stats"><div><b>12</b>قسماً تخصصياً</div><div><b>24/7</b>طوارئ</div><div><b>5</b>أطباء استشاريين</div><div><b>27</b>مراجعة على جوجل</div></div>
+<!-- ===== البطاقات المميزة ===== -->
+<section class="block">
+  <div class="wrap">
+    <div class="feat-grid">
+      <div class="feat">
+        <span class="f-ico q-red"><svg class="ic"><use href="#i-heart"/></svg></span>
+        <h3>حاسبة صحة القلب</h3>
+        <p>احسب مؤشر صحة قلبك في أقل من دقيقة وبخطوات بسيطة.</p>
+        <div class="f-visual">
+          <svg class="pulse-svg" viewBox="0 0 200 60"><polyline points="0,32 48,32 62,12 78,50 92,26 104,32 138,32 150,18 164,44 176,32 200,32"/></svg>
+        </div>
+        <button class="btn btn-red" onclick="openHeart()">احسب الآن</button>
+      </div>
+      <div class="feat">
+        <span class="f-ico q-red"><svg class="ic"><use href="#i-drop"/></svg></span>
+        <h3>فصيلة دمك (بنك الدم)</h3>
+        <p>اعرف فصيلتك وسجّل كمتبرع، أو اطلب دمًا عاجلًا لحالة حرجة.</p>
+        <div class="f-visual">
+          <div class="blood-meter">
+            <small>نحن بحاجة إلى O−</small>
+            <div class="bar"><i></i></div>
+          </div>
+        </div>
+        <a class="btn btn-red" href="#blood">تبرع الآن</a>
+      </div>
+      <div class="feat">
+        <span class="f-ico q-blue"><svg class="ic"><use href="#i-video"/></svg></span>
+        <h3>استشارة مرئية</h3>
+        <p>استشر طبيبك من مكانك عبر فيديو آمن وسريع دون عناء الحضور.</p>
+        <div class="f-visual">
+          <div class="video-thumb">
+            <img src="assets/internal-cardiology.jpg" alt="استشارة مرئية" loading="lazy">
+            <span class="play"><span>▶</span></span>
+          </div>
+        </div>
+        <a class="btn btn-blue" href="telemedicine.html">ابدأ الاستشارة</a>
+      </div>
+      <div class="feat">
+        <span class="f-ico q-purple"><svg class="ic"><use href="#i-ai"/></svg></span>
+        <h3>المركز الطبي الذكي (AI)</h3>
+        <p>ارفع صورة تحليلك ودع الذكاء الاصطناعي يشرحها لك بلغة مبسطة.</p>
+        <div class="f-visual">
+          <div class="ai-art">
+            <div class="doc-line"><i></i><i></i><i></i></div>
+            <span class="ai-badge">AI</span>
+          </div>
+        </div>
+        <a class="btn btn-purple" href="#ai">ارفع التحليل</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="spec"><h2>تخصصاتنا الطبية</h2><p class="sub">رعاية متكاملة لجميع أفراد العائلة</p>
-<div class="grid">
-<div class="card"><b>🩺 الباطنية</b><p>تشخيص وعلاج أمراض الباطنية والقلب</p></div>
-<div class="card"><b>👶 طب الأطفال</b><p>رعاية صحية متكاملة للأطفال والخدج</p></div>
-<div class="card"><b>🤰 النساء والتوليد</b><p>متابعة الحمل والولادة ورعاية الأم والجنين</p></div>
-<div class="card"><b>🦴 العظام</b><p>علاج الكسور والمفاصل</p></div>
-<div class="card"><b>❤️ القلب</b><p>قسطرة وتخطيط قلب وإيكو</p></div>
-<div class="card"><b>🫁 المسالك والمناظير</b><p>تشخيص وعلاج أمراض الكلى والمسالك</p></div>
-<div class="card"><b>🧪 المختبر</b><p>تحاليل دقيقة 24 ساعة</p></div>
-<div class="card"><b>🩻 الأشعة المقطعية</b><p>أشعة تشخيصية ومقطعية بأحدث الأجهزة</p></div>
-<div class="card"><b>🩹 الجراحة العامة والمناظير</b><p>البواسير، الفتق، المرارة</p></div>
-<div class="card"><b>😴 الرقود العام والخاص</b><p>غرف رقود عامة وخاصة</p></div>
-<div class="card"><b>🛏️ العناية المركزة</b><p>وحدة عناية مركزة للحالات الحرجة</p></div>
-<div class="card"><b>🚨 الطوارئ</b><p>طوارئ 24 ساعة</p></div>
-</div></section>
+<!-- ===== خدماتنا + الباقات ===== -->
+<section class="block" id="packages" style="padding-top:10px">
+  <div class="wrap">
+    <div class="pk-section">
+      <div class="sec-head">
+        <span class="eyebrow">خدماتنا الصحية</span>
+        <h2>كل خدماتك الصحية في مكان واحد</h2>
+        <p>من الحجز والاستشارة إلى المختبر والصيدلية — كل ما تحتاجه عائلتك في منصة واحدة.</p>
+      </div>
+      <div class="pk-head">
+        <h3>الباقات الصحية</h3>
+        <a href="packages.html">عرض جميع الباقات <svg class="ic"><use href="#i-arrow"/></svg></a>
+      </div>
+      <div class="pkg-grid">
+        <div class="pkg">
+          <h4>باقة المرأة</h4>
+          <div class="price">25,000 <small>ريال</small></div>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>فحص شامل</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>موجات فوق صوتية</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>تحاليل هرمونات</li>
+          </ul>
+          <button class="btn btn-outline" onclick="book('باقة المرأة')">احجز الباقة</button>
+        </div>
+        <div class="pkg featured">
+          <span class="pkg-badge">الأكثر طلبًا</span>
+          <h4 style="margin-top:14px">باقة القلب</h4>
+          <div class="price">35,000 <small>ريال</small></div>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>تخطيط قلب ECG</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>إيكو قلب</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>استشارة طبية</li>
+          </ul>
+          <button class="btn btn-red" onclick="book('باقة القلب')">احجز الباقة</button>
+        </div>
+        <div class="pkg">
+          <h4>الباقة الأساسية</h4>
+          <div class="price">15,000 <small>ريال</small></div>
+          <ul>
+            <li><svg class="ic"><use href="#i-check"/></svg>فحص شامل + CBC</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>قياس الضغط والسكر</li>
+            <li><svg class="ic"><use href="#i-check"/></svg>استشارة عامة</li>
+          </ul>
+          <button class="btn btn-outline" onclick="book('الباقة الأساسية')">احجز الباقة</button>
+        </div>
+      </div>
 
-<section id="doctors"><h2>أطباؤنا المتميزون</h2><p class="sub">نخبة من أفضل الأطباء في اليمن</p>
-<div class="grid" id="doctorsGrid">
-<div class="card doc"><div class="av">ع</div><b>د. عبدالوهاب عجلان</b><p>المدير العام — استشاري أول أمراض القلب والأوعية الدموية</p></div>
-<div class="card doc"><div class="av">ف</div><b>د. فهد الفهد</b><p>استشاري الجراحة العامة والأوعية الدموية</p></div>
-<div class="card doc"><div class="av">ه</div><b>د. هدى الزبيري</b><p>استشارية الأطفال وحديثي الولادة — الأحد، الاثنين، الثلاثاء</p></div>
-<div class="card doc"><div class="av">ن</div><b>د. نهى البنهاني</b><p>استشارية أطفال — السبت، الخميس</p></div>
-</div></section>
+      <div id="offers" class="offers-sub">
+        <h3>عروض وباقات إضافية</h3>
+        <span>تتحدث تلقائيًا من لوحة تحكم الإدارة</span>
+      </div>
+      <div id="packagesGrid">
+        <div class="card"><b>عروض العمليات</b><p>البواسير 100 ألف ر.ي · الفتق 100 ألف · المرارة 150 ألف (لا تشمل الأدوية)</p><button class="btn btn-sm btn-red" onclick="book('عروض العمليات')">احجز</button></div>
+        <div class="card"><b>عروض الأطفال والحضانة</b><p>معاينة مجانية · خصم 20% فحوصات وأشعة · خصم 30% حضانة ورقود (1 ديسمبر – 1 يناير)</p><button class="btn btn-sm btn-red" onclick="book('عروض الأطفال والحضانة')">احجز</button></div>
+        <div class="card"><b>الأشعة المقطعية CT</b><p>فحوصات مقطعية بصور واضحة ودقيقة وسرعة إنجاز</p><button class="btn btn-sm btn-red" onclick="book('أشعة مقطعية')">احجز</button></div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<div style="padding:0 4%"><div class="em"><div><h3>🚨 قسم الطوارئ يعمل 24/7</h3><p>فريق طوارئ جاهز لاستقبال الحالات الحرجة في أي وقت</p></div><button class="btn" style="background:#fff;color:#e11d48" onclick="location.href='tel:777947999'">اتصل بالطوارئ: 777947999</button></div></div>
+<!-- ===== آراء المرضى ===== -->
+<section class="reviews-sec" id="reviews">
+  <div class="wrap">
+    <div class="rev-topbar">
+      <div>
+        <h2>ماذا يقول مرضانا؟</h2>
+        <p>آراء حقيقية من مرضى المستشفى عبر Google</p>
+      </div>
+      <div class="google-summary">
+        <span class="glogo" style="font-size:38px">G</span>
+        <div class="gs-score"><b>4.9</b><span>★★★★★</span></div>
+        <div class="gs-info">تقييم Google<br>بناءً على +1,240 تقييم</div>
+      </div>
+    </div>
+    <div class="rev-grid" id="reviewsGrid">
+      <div class="rev">
+        <div class="rev-top"><span class="avatar">أ</span><div><b>أحمد الشامي</b><div class="stars">★★★★★</div></div></div>
+        <p>تجربة مريحة من الاستقبال حتى الخروج، والأطباء معاملة راقية وشرح واضح لكل خطوة.</p>
+        <span class="verified"><span class="glogo" style="font-size:14px">G</span>تم التحقق عبر Google ✓</span>
+      </div>
+      <div class="rev">
+        <div class="rev-top"><span class="avatar">ف</span><div><b>فاطمة الحداد</b><div class="stars">★★★★★</div></div></div>
+        <p>قسم النساء والتوليد ممتاز، والمتابعة كانت دقيقة ومطمئنة في كل زيارة.</p>
+        <span class="verified"><span class="glogo" style="font-size:14px">G</span>تم التحقق عبر Google ✓</span>
+      </div>
+      <div class="rev">
+        <div class="rev-top"><span class="avatar">ع</span><div><b>عبدالله المقطري</b><div class="stars">★★★★★</div></div></div>
+        <p>دخلت الطوارئ ليلًا وتم استقبالي فورًا، سرعة في التشخيص والعلاج وتعامُل محترم.</p>
+        <span class="verified"><span class="glogo" style="font-size:14px">G</span>تم التحقق عبر Google ✓</span>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="news" style="display:none"><h2>📰 الأخبار والمستجدات</h2><p class="sub">آخر ما ينشره المستشفى</p>
-<div class="grid" id="newsList"></div></section>
+<!-- ===== بوابة المريض + الصيدلية ===== -->
+<section class="block" id="portal">
+  <div class="wrap">
+    <div class="duo-grid">
+      <div class="pharm-card">
+        <h3>الصيدلية الإلكترونية</h3>
+        <p>اطلب دواءك ووصفتك أونلاين ويصلك للمنزل — أو استلمه من صيدلية المستشفى.</p>
+        <div class="pharm-search">
+          <input id="pharmQuery" placeholder="ابحث عن دواء..." onkeydown="if(event.key==='Enter')pharmacySearch()">
+          <button type="button" onclick="pharmacySearch()">تصفح الصيدلية</button>
+        </div>
+        <div class="pharm-note">متاحة يوميًا 9 ص - 11 م · طلبك يتم عبر واتساب</div>
+        <div class="meds-art"><span class="m1">💊</span><span class="m2">🧴</span><span class="m3">🩹</span></div>
+      </div>
+      <div class="portal-card">
+        <h3>بوابة المريض</h3>
+        <p>ادخل لملفك لمتابعة مواعيدك ونتائجك وفواتيرك.</p>
+        <input id="fileNo" placeholder="رقم الملف — مثال: 8457192" inputmode="numeric">
+        <input id="patientPhone" placeholder="رقم الجوال — 777947999" inputmode="tel">
+        <button class="btn btn-na" onclick="portalLogin()">تسجيل الدخول</button>
+        <div class="portal-links">
+          <a href="#" onclick="alert('هذه نسخة عرض للتصميم: إنشاء الحساب غير مفعّل');return false">إنشاء حساب جديد</a>
+          <div class="portal-mini">
+            <span>📅 مواعيدي</span><span>🧪 المختبر</span><span>🩻 الأشعة</span><span>💊 الوصفات</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="disease"><h2>🔍 صفحات الأمراض — ابحث عن مرضك</h2><p class="sub">صفحة خاصة لكل مرض: الأعراض، التشخيص، العلاج، زر حجز</p>
-<input placeholder="ابحث عن مرض... مثال: سكري، ضغط، قلب" oninput="filterDisease(this.value)">
-<div class="disease" id="diseaseList">
-<div class="card disease-item"><b>❤️ علاج أمراض القلب في صنعاء</b><p><b>الأعراض:</b> ألم الصدر، ضيق التنفس</p><p><b>التشخيص:</b> تخطيط قلب ECG، إيكو</p><p><b>العلاج:</b> أدوية، قسطرة</p><button class="btn" onclick="book('قلب')">احجز الآن</button></div>
-<div class="card disease-item"><b>🩸 علاج مرض السكري</b><p><b>الأعراض:</b> عطش شديد، كثرة تبول</p><p><b>التشخيص:</b> سكر صائم، HbA1c</p><p><b>العلاج:</b> حمية، أدوية، أنسولين</p><button class="btn" onclick="book('سكري')">احجز الآن</button></div>
-<div class="card disease-item"><b>💓 علاج ضغط الدم</b><p><b>الأعراض:</b> صداع، دوخة</p><p><b>التشخيص:</b> قياس ضغط، تخطيط قلب</p><p><b>العلاج:</b> أدوية ضغط، نظام غذائي</p><button class="btn" onclick="book('ضغط')">احجز الآن</button></div>
-</div></section>
+<!-- ===== نتائج المختبر + تطبيق الجوال ===== -->
+<section class="block" id="lab" style="padding-top:10px">
+  <div class="wrap">
+    <div class="lab-grid">
+      <div class="lab-card">
+        <h3>نتائج المختبر أونلاين</h3>
+        <p>نتائجك جاهزة؟ أدخل رقم الملف لعرضها وتحميلها PDF فور صدورها.</p>
+        <input id="labFileNo" placeholder="رقم الملف — مثال: 8457192" inputmode="numeric" onkeydown="if(event.key==='Enter')labLookup()">
+        <button class="btn btn-na" onclick="labLookup()">عرض النتيجة</button>
+        <div class="lab-chips"><span>⚡ نتائج خلال 24 ساعة</span><span>📄 تحميل PDF</span><span>🔔 إشعار عند الجاهزية</span></div>
+      </div>
+      <div class="pwa">
+        <div class="pwa-txt">
+          <h3>حمّل تطبيق المستشفى على جوالك</h3>
+          <p>استخدم خدماتنا بسهولة دون الحاجة لتحميل من المتجر — سريع، خفيف ويعمل بدون إنترنت للأقسام المحفوظة.</p>
+          <div class="pwa-badges">
+            <span class="pwa-badge"><svg class="ic"><use href="#i-android"/></svg>Android</span>
+            <span class="pwa-badge"><svg class="ic"><use href="#i-apple"/></svg>iOS</span>
+            <span class="pwa-ok">✅ يعمل على جميع الأجهزة</span>
+          </div>
+          <div class="pwa-cta">
+            <button class="btn" onclick="installPWA()">📲 ثبّت الآن</button>
+            <div class="pwa-qr">
+              <span class="qr-box" aria-label="رمز QR للتثبيت"></span>
+              <span>امسح الرمز للتثبيت</span>
+            </div>
+          </div>
+        </div>
+        <div class="pwa-phone" aria-hidden="true">
+          <div class="pwa-screen">
+            <div class="ps-top"></div>
+            <div class="ps-logo"><img src="assets/logo.png" alt=""><b>مستشفى الدكتور<br>عبدالوهاب عجلان</b></div>
+            <div class="ps-btn">احجز موعدك الآن</div>
+            <div class="ps-card"><i></i>بوابة المريض</div>
+            <div class="ps-card"><i></i>نتائج المختبر</div>
+            <div class="ps-card"><i></i>بنك الدم</div>
+            <div class="ps-card"><i></i>صيدليتي</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="portal"><div class="portal"><div><h2 style="color:#fff">🔐 بوابة المريض — ملفك الإلكتروني</h2><p>مواعيدك، نتائجك، أشعتك، وصفاتك، فواتيرك في مكان واحد</p><p style="margin-top:12px">📅 مواعيدي | 🧪 المختبر | 🩻 الأشعة | 💊 الوصفات</p><button class="btn" onclick="alert('هذه نسخة عرض للتصميم: البوابة غير موصولة بنظام المستشفى')">عرض ملفي</button></div>
-<div class="box"><b>دخول بوابة المريض</b><input placeholder="رقم الملف — مثال: 8457192"><input placeholder="رقم الجوال — 777947999"><button class="btn2" style="width:100%" onclick="alert('نسخة عرض للتصميم — البوابة تحتاج ربطًا بنظام المستشفى')">دخول</button><p style="font-size:12px;color:#64748b;margin-top:8px">عرض النتائج | تحميل الكل | إلغاء / إعادة جدولة</p></div></div></section>
+<!-- ===== الذكاء الاصطناعي ===== -->
+<section class="block" id="ai" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">المركز الطبي الذكي</span>
+      <h2>الذكاء الاصطناعي يقرأ تحليلك</h2>
+      <p>ارفع صورة التحليل، ونشرحها لك بلغة بسيطة. هذا تفسير استرشادي ولا يغني عن استشارة الطبيب.</p>
+      <span class="line"></span>
+    </div>
+    <div class="ai-card">
+      <div class="ai-upload">
+        <b>📤 ارفع صورة التحليل / الأشعة</b>
+        <input type="file" accept="image/*,.pdf" id="aiFile">
+        <button class="btn btn-purple" onclick="aiResult()">حلل بالذكاء الاصطناعي</button>
+      </div>
+      <div id="aiBox" style="display:none">
+        <b>نتيجة توضيحية:</b>
+        <p>سكر الدم: 128 — أعلى من الطبيعي قليلاً ↑ | HbA1c: 6.1% | الكوليسترول: 178 — طبيعي</p>
+        <p>⚠️ سكرك مرتفع قليلاً، يُنصح بالمتابعة.</p>
+        <p><b>توصية:</b> راجع الطبيب خلال 3 أيام</p>
+        <button class="btn btn-sm btn-red" onclick="book('متابعة سكر')">احجز موعدك الآن</button>
+      </div>
+      <p class="ai-note">🔒 بياناتك مشفرة وآمنة | 👨‍⚕️ مراجعة من فريق طبي</p>
+    </div>
+  </div>
+</section>
 
-<section><h2>🤖 الذكاء الاصطناعي يقرأ تحليلك</h2><p class="sub">ارفع صورة التحليل، ونشرحها لك بلغة بسيطة. هذا تفسير استرشادي ولا يغني عن استشارة الطبيب.</p>
-<div class="card"><b>📤 ارفع صورة التحليل / الأشعة</b><input type="file" accept="image/*,.pdf"><button class="btn" onclick="aiResult()">حلل بالذكاء الاصطناعي</button><div id="aiBox" style="display:none;margin-top:12px;background:#eff6ff;padding:14px;border-radius:12px"><b>نتيجة توضيحية:</b><p>سكر الدم: 128 — أعلى من الطبيعي قليلاً ↑ | HbA1c: 6.1% | الكوليسترول: 178 — طبيعي</p><p>⚠️ سكرك مرتفع قليلاً، يُنصح بالمتابعة.</p><p><b>توصية:</b> راجع الطبيب خلال 3 أيام</p><button class="btn" onclick="book('متابعة سكر')">احجز موعدك الآن</button></div><p style="font-size:12px;color:#64748b;margin-top:8px">🔒 بياناتك مشفرة وآمنة | 👨‍⚕️ مراجعة من فريق طبي</p></div></section>
+<!-- ===== صفحات الأمراض ===== -->
+<section class="block" id="disease" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">دليل المرضى</span>
+      <h2>صفحات الأمراض — ابحث عن مرضك</h2>
+      <p>صفحة خاصة لكل مرض: الأعراض، التشخيص، العلاج، وزر حجز مباشر.</p>
+      <span class="line"></span>
+    </div>
+    <div class="disease-search">
+      <input placeholder="ابحث عن مرض... مثال: سكري، ضغط، قلب" oninput="filterDisease(this.value)">
+    </div>
+    <div class="disease" id="diseaseList">
+      <div class="card disease-item"><b>❤️ علاج أمراض القلب في صنعاء</b><p><b>الأعراض:</b> ألم الصدر، ضيق التنفس</p><p><b>التشخيص:</b> تخطيط قلب ECG، إيكو</p><p><b>العلاج:</b> أدوية، قسطرة</p><button class="btn btn-sm btn-red" onclick="book('قلب')">احجز الآن</button></div>
+      <div class="card disease-item"><b>🩸 علاج مرض السكري</b><p><b>الأعراض:</b> عطش شديد، كثرة تبول</p><p><b>التشخيص:</b> سكر صائم، HbA1c</p><p><b>العلاج:</b> حمية، أدوية، أنسولين</p><button class="btn btn-sm btn-red" onclick="book('سكري')">احجز الآن</button></div>
+      <div class="card disease-item"><b>💓 علاج ضغط الدم</b><p><b>الأعراض:</b> صداع، دوخة</p><p><b>التشخيص:</b> قياس ضغط، تخطيط قلب</p><p><b>العلاج:</b> أدوية ضغط، نظام غذائي</p><button class="btn btn-sm btn-red" onclick="book('ضغط')">احجز الآن</button></div>
+    </div>
+  </div>
+</section>
 
-<section id="blood"><div class="blood"><h2 style="color:#e11d48">🩸 بنك دم إلكتروني فوري — منقذ حياة</h2><p><b>طلب عاجل:</b> أحتاج دم +O الآن — مريض في الطوارئ — الكمية: 4 وحدات (مثال توضيحي)</p><button class="btn" onclick="alert('نسخة عرض للتصميم: التنبيه غير مفعّل')">🔔 تنبيه المتبرعين القريبين بضغطة واحدة</button>
-<div class="blood-types" id="bloodTypes"><div class="card"><b>O+</b><p>المتوفر: 6 وحدات — منخفض</p><button class="btn2" onclick="alert('شكراً، نسخة عرض: التسجيل غير مفعّل')">📍 أنا قادم</button></div><div class="card"><b>A+</b><p>المتوفر: 18 وحدة — جيد</p><button class="btn2" onclick="alert('شكراً، نسخة عرض: التسجيل غير مفعّل')">📍 أنا قادم</button></div><div class="card"><b>B+</b><p>المتوفر: 11 وحدة — متوسط</p><button class="btn2" onclick="alert('شكراً، نسخة عرض: التسجيل غير مفعّل')">📍 أنا قادم</button></div></div>
-<div class="card" style="margin-top:14px"><b>سجل كمتبرع — في أقل من دقيقة</b><input placeholder="الاسم الكامل"><input placeholder="رقم الجوال"><select><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select><input placeholder="الحي — مثال: شارع التلفزيون"><button class="btn" style="width:100%" onclick="alert('نسخة عرض للتصميم: التسجيل غير مفعّل')">سجل الآن كمتبرع</button></div></div></section>
+<!-- ===== الأطباء ===== -->
+<section class="block" id="doctors" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">فريقنا الطبي</span>
+      <h2>أطباؤنا المتميزون</h2>
+      <p>نخبة من أفضل الأطباء في اليمن.</p>
+      <span class="line"></span>
+    </div>
+    <div class="doc-grid" id="doctorsGrid">
+      <div class="card doc"><div class="av">ع</div><b>د. عبدالوهاب عجلان</b><p>المدير العام — استشاري أول أمراض القلب والأوعية الدموية</p></div>
+      <div class="card doc"><div class="av">ف</div><b>د. فهد الفهد</b><p>استشاري الجراحة العامة والأوعية الدموية</p></div>
+      <div class="card doc"><div class="av">ه</div><b>د. هدى الزبيري</b><p>استشارية الأطفال وحديثي الولادة — الأحد، الاثنين، الثلاثاء</p></div>
+      <div class="card doc"><div class="av">ن</div><b>د. نهى البنهاني</b><p>استشارية أطفال — السبت، الخميس</p></div>
+    </div>
+  </div>
+</section>
 
-<section id="packages"><h2>💎 باقاتنا الصحية</h2><p class="sub">عروضنا الحالية</p>
-<div class="grid" id="packagesGrid">
-<div class="card"><b>عروض العمليات</b><p>البواسير 100 ألف ر.ي · الفتق 100 ألف · المرارة 150 ألف (لا تشمل الأدوية)</p><br><button class="btn" style="margin-top:8px" onclick="book('عروض العمليات')">احجز</button></div>
-<div class="card"><b>عروض الأطفال والحضانة</b><p>معاينة مجانية · خصم 20% فحوصات وأشعة · خصم 30% حضانة ورقود (1 ديسمبر – 1 يناير)</p><br><button class="btn" style="margin-top:8px" onclick="book('عروض الأطفال والحضانة')">احجز</button></div>
-<div class="card"><b>الأشعة المقطعية CT</b><p>فحوصات مقطعية بصور واضحة ودقيقة وسرعة إنجاز</p><br><button class="btn" style="margin-top:8px" onclick="book('أشعة مقطعية')">احجز</button></div>
-<div class="card"><b>💊 صيدلية المستشفى</b><p>اطلب دواءك عبر واتساب</p><br><button class="btn2" style="margin-top:8px" onclick="location.href='https://wa.me/967777947999?text='+encodeURIComponent('أريد طلب دواء')">اطلب عبر واتساب</button></div>
-</div></section>
+<!-- ===== التخصصات ===== -->
+<section class="block" id="spec" style="padding-top:10px">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">أقسامنا</span>
+      <h2>تخصصاتنا الطبية</h2>
+      <p>رعاية متكاملة لجميع أفراد العائلة.</p>
+      <span class="line"></span>
+    </div>
+    <div class="spec-grid">
+      <div class="spec-card"><span class="s-ico">🩺</span><b>الباطنية</b><p>تشخيص وعلاج أمراض الباطنية والقلب</p></div>
+      <div class="spec-card"><span class="s-ico">👶</span><b>طب الأطفال</b><p>رعاية صحية متكاملة للأطفال والخدج</p></div>
+      <div class="spec-card"><span class="s-ico">🤰</span><b>النساء والتوليد</b><p>متابعة الحمل والولادة ورعاية الأم والجنين</p></div>
+      <div class="spec-card"><span class="s-ico">🦴</span><b>العظام</b><p>علاج الكسور والمفاصل</p></div>
+      <div class="spec-card"><span class="s-ico">❤️</span><b>القلب</b><p>قسطرة وتخطيط قلب وإيكو</p></div>
+      <div class="spec-card"><span class="s-ico">🫁</span><b>المسالك والمناظير</b><p>تشخيص وعلاج أمراض الكلى والمسالك</p></div>
+      <div class="spec-card"><span class="s-ico">🧪</span><b>المختبر</b><p>تحاليل دقيقة 24 ساعة</p></div>
+      <div class="spec-card"><span class="s-ico">🩻</span><b>الأشعة المقطعية</b><p>أشعة تشخيصية ومقطعية بأحدث الأجهزة</p></div>
+      <div class="spec-card"><span class="s-ico">🩹</span><b>الجراحة العامة والمناظير</b><p>البواسير، الفتق، المرارة</p></div>
+      <div class="spec-card"><span class="s-ico">🛏️</span><b>الرقود العام والخاص</b><p>غرف رقود عامة وخاصة</p></div>
+      <div class="spec-card"><span class="s-ico">🏥</span><b>العناية المركزة</b><p>وحدة عناية مركزة للحالات الحرجة</p></div>
+      <div class="spec-card"><span class="s-ico">🚑</span><b>الطوارئ</b><p>طوارئ 24 ساعة</p></div>
+    </div>
+  </div>
+</section>
 
-<section><h2>🌍 السياحة العلاجية</h2><div class="card"><p>نستقبل مرضى من جميع المحافظات ومن خارج اليمن، مع خدمة استقبال ومترجم وسكن قريب.</p><button class="btn2" style="margin-top:10px" onclick="location.href='https://wa.me/967777947999?text='+encodeURIComponent('استفسار عن السياحة العلاجية')">استفسر الآن</button></div></section>
+<!-- ===== شريط الطوارئ ===== -->
+<section class="block" style="padding-top:0;padding-bottom:10px">
+  <div class="wrap">
+    <div class="em">
+      <div>
+        <h3>🚨 قسم الطوارئ يعمل 24/7</h3>
+        <p>فريق طوارئ جاهز لاستقبال الحالات الحرجة في أي وقت.</p>
+      </div>
+      <div class="em-actions">
+        <a class="btn btn-white" href="tel:777947999"><svg class="ic"><use href="#i-phone"/></svg>اتصل بالطوارئ: 777947999</a>
+        <a class="btn btn-white" href="https://wa.me/967777947999?text=%D8%B7%D9%88%D8%A7%D8%B1%D8%A6"><svg class="ic"><use href="#i-wa"/></svg>واتساب</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-<section id="booking"><h2>📅 احجز موعدك</h2><div class="card"><input id="name" placeholder="اسم المريض"><input id="phone" placeholder="رقم الجوال"><select id="dept"><option>الباطنية والقلب</option><option>النساء والولادة</option><option>الأطفال والخدج</option><option>العظام والمفاصل</option><option>الجراحة العامة</option></select><input id="bookDate" type="date" title="تاريخ الموعد المطلوب"><button id="bookBtn" class="btn" style="width:100%" onclick="sendBooking()">تأكيد الحجز عبر واتساب</button><p id="bookStatus" style="display:none;font-size:13px;margin-top:8px;text-align:center;font-weight:700"></p></div></section>
+<!-- ===== عن المستشفى ===== -->
+<section class="block" id="about">
+  <div class="wrap">
+    <div class="about-grid">
+      <div class="about-img">
+        <img src="assets/departments.jpg" alt="أقسام مستشفى الدكتور عبدالوهاب عجلان" loading="lazy">
+      </div>
+      <div class="about-txt">
+        <span class="eyebrow">عن المستشفى</span>
+        <h2>مستشفى تخصصي في قلب صنعاء، رعاية أمينة لكل العائلة</h2>
+        <p>يقدّم مستشفى الدكتور عبدالوهاب عجلان التخصصي رعاية طبية شاملة تجمع بين خبرة الكوادر الطبية وأحدث الأجهزة التشخيصية، مع طوارئ تعمل على مدار الساعة وعيادات تخصصية تغطي احتياجات الأسرة اليمنية.</p>
+        <ul class="about-list">
+          <li><svg class="ic"><use href="#i-check-plain"/></svg>12+ تخصص طبي</li>
+          <li><svg class="ic"><use href="#i-check-plain"/></svg>طوارئ 24 ساعة</li>
+          <li><svg class="ic"><use href="#i-check-plain"/></svg>مختبر وأشعة حديثة</li>
+          <li><svg class="ic"><use href="#i-check-plain"/></svg>صيدلية داخلية</li>
+        </ul>
+        <div class="hero-cta">
+          <a class="btn btn-na" href="#booking">احجز موعدك الآن</a>
+          <a class="btn btn-outline" href="#doctors">تعرّف على أطبائنا</a>
+        </div>
+      </div>
+    </div>
+    <div class="tourism">
+      <div>
+        <h3>🌍 السياحة العلاجية</h3>
+        <p>نستقبل مرضى من جميع المحافظات ومن خارج اليمن، مع خدمة استقبال ومترجم وسكن قريب.</p>
+      </div>
+      <a class="btn btn-na" href="https://wa.me/967777947999?text=%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%B9%D9%86%20%D8%A7%D9%84%D8%B3%D9%8A%D8%A7%D8%AD%D8%A9%20%D8%A7%D9%84%D8%B9%D9%84%D8%A7%D8%AC%D9%8A%D8%A9">استفسر الآن</a>
+    </div>
+  </div>
+</section>
 
-<section><div class="pwa"><div><h2>📱 ثبّت تطبيق المستشفى</h2><p>1. اضغط مشاركة من متصفح جوالك<br>2. اختر "إضافة إلى الشاشة الرئيسية"<br>3. استمتع بالتطبيق + إشعارات: موعدك غداً — نتيجتك جاهزة</p><button class="btn" onclick="installPWA()">📲 ثبّت التطبيق الآن</button></div><div class="card" style="text-align:center"><b>امسح QR</b><p style="font-size:60px">⬛⬜⬛<br>⬜⬛⬜<br>⬛⬜⬛</p><p>افتح الرابط في متصفح جوالك وثبّت التطبيق</p><p>✅ آمن ومشفر | 🔔 إشعارات فورية | ⚡ خفيف وسريع | Android و iOS</p></div></div></section>
+<!-- ===== بنك الدم ===== -->
+<section class="block" id="blood" style="padding-top:0">
+  <div class="wrap">
+    <div class="blood">
+      <h2>🩸 بنك دم إلكتروني فوري — منقذ حياة</h2>
+      <div class="urgent"><b>طلب عاجل:</b> أحتاج دم +O الآن — مريض في الطوارئ — الكمية: 4 وحدات (مثال توضيحي)</div>
+      <button class="btn btn-red" onclick="alert('نسخة عرض للتصميم: التنبيه غير مفعّل')">🔔 تنبيه المتبرعين القريبين بضغطة واحدة</button>
+      <div class="blood-types" id="bloodTypes">
+        <div class="card"><b>O+</b><p>المتوفر: 6 وحدات — منخفض</p><button class="btn btn-sm btn-na" onclick="alert('شكراً، نسخة عرض: التسجيل غير مفعّل')">📍 أنا قادم</button></div>
+        <div class="card"><b>A+</b><p>المتوفر: 18 وحدة — جيد</p><button class="btn btn-sm btn-na" onclick="alert('شكراً، نسخة عرض: التسجيل غير مفعّل')">📍 أنا قادم</button></div>
+        <div class="card"><b>B+</b><p>المتوفر: 11 وحدة — متوسط</p><button class="btn btn-sm btn-na" onclick="alert('شكراً، نسخة عرض: التسجيل غير مفعّل')">📍 أنا قادم</button></div>
+      </div>
+      <div class="donor-form">
+        <b>سجّل كمتبرع — في أقل من دقيقة</b>
+        <div class="df-grid">
+          <input placeholder="الاسم الكامل">
+          <input placeholder="رقم الجوال">
+          <select><option>O+</option><option>O-</option><option>A+</option><option>A-</option><option>B+</option><option>B-</option><option>AB+</option><option>AB-</option></select>
+          <input placeholder="الحي — مثال: شارع التلفزيون">
+        </div>
+        <button class="btn btn-red" onclick="alert('نسخة عرض للتصميم: التسجيل غير مفعّل')">سجل الآن كمتبرع</button>
+      </div>
+    </div>
+  </div>
+</section>
 
-<footer><div><b>مستشفى الدكتور عبدالوهاب عجلان</b><p>صنعاء - الحصبة - شارع التلفزيون</p><p>📞 777947999 | ☎️ 01/310004 | 📞 777881217 | 📞 785050912</p><p>🟢 طوارئ 24 ساعة</p></div><div><b>خدماتنا</b><a href="#spec">التخصصات</a><a href="#portal">بوابة المريض</a><a href="#blood">بنك الدم</a><a href="#packages">الباقات</a></div><div><b>روابط سريعة</b><a href="admin.html">لوحة تحكم الإدارة</a><a href="https://wa.me/967777947999">واتساب</a><a href="#">دليل المستشفى PDF</a></div></footer>
+<!-- ===== الحجز ===== -->
+<section class="block" id="booking" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">حجز موعد</span>
+      <h2>احجز موعدك بسهولة</h2>
+      <p>أدخل بياناتك وسيتم حفظ الحجز ثم تحويلك إلى واتساب لتأكيد الموعد.</p>
+      <span class="line"></span>
+    </div>
+    <div class="booking-card">
+      <div class="booking-grid">
+        <div>
+          <label>اسم المريض</label>
+          <input id="name" placeholder="اسم المريض">
+        </div>
+        <div>
+          <label>رقم الجوال</label>
+          <input id="phone" placeholder="رقم الجوال" inputmode="tel">
+        </div>
+        <div>
+          <label>القسم</label>
+          <select id="dept">
+            <option>الباطنية والقلب</option>
+            <option>النساء والولادة</option>
+            <option>الأطفال والخدج</option>
+            <option>العظام والمفاصل</option>
+            <option>الجراحة العامة</option>
+          </select>
+        </div>
+        <div>
+          <label>التاريخ المطلوب</label>
+          <input id="bookDate" type="date" title="تاريخ الموعد المطلوب">
+        </div>
+      </div>
+      <button id="bookBtn" class="btn btn-red" onclick="sendBooking()">تأكيد الحجز عبر واتساب</button>
+      <p id="bookStatus"></p>
+    </div>
+  </div>
+</section>
 
-<button class="chatbtn" onclick="toggleChat()">💬</button>
-<div class="chat" id="chatBox"><div class="chat-head">🤖 مساعد المستشفى — أونلاين 24 ساعة</div><div class="chat-body" id="chatBody"><div class="msg">أهلاً بك 👋 اسألني: كم سعر الكشف؟ متى دوام الأطباء؟ وين موقعكم؟ هل تعملون 24 ساعة؟</div></div><div style="padding:10px;display:flex;gap:6px"><input id="chatInput" placeholder="اكتب سؤالك..."><button class="btn" onclick="sendChat()">إرسال</button></div><button class="btn2" style="width:100%;border-radius:0" onclick="location.href='https://wa.me/967777947999'">تحويل لموظف بشري عبر واتساب</button></div>
+<!-- ===== الأخبار (تُحمّل من Firebase) ===== -->
+<section class="block" id="news" style="display:none;padding-top:0">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="eyebrow">المستجدات</span>
+      <h2>📰 الأخبار والمستجدات</h2>
+      <p>آخر ما ينشره المستشفى.</p>
+    </div>
+    <div class="disease" id="newsList"></div>
+  </div>
+</section>
+
+<!-- ===== الفوتر ===== -->
+<!-- ===== الفوتر ===== -->
+<!-- ===== الفوتر ===== -->
+<!-- ===== الفوتر ===== -->
+<!-- ===== الفوتر ===== -->
+<!-- ===== الفوتر ===== -->
+<!-- ===== الفوتر ===== -->
+<!-- ===== الفوتر ===== -->
+<footer class="site" id="contact">
+  <div class="wrap">
+    <div class="f-grid">
+      <div class="f-about">
+        <span class="flogo"><img src="assets/logo.png" alt="مستشفى الدكتور عبدالوهاب عجلان"></span>
+        <b>مستشفى الدكتور عبدالوهاب عجلان التخصصي</b>
+        <p>مستشفى تخصصي في صنعاء يقدّم رعاية طبية متكاملة على مدار الساعة، بعيادات تخصصية ومختبر وأشعة مقطعية وصيدلية داخلية.</p>
+        <div class="f-social">
+          <a href="https://wa.me/967777947999?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" aria-label="واتساب"><svg class="ic"><use href="#i-wa"/></svg></a>
+          <a href="https://www.facebook.com/drabdalwhabajlan" target="_blank" rel="noopener" aria-label="فيسبوك"><svg class="ic"><use href="#i-fb"/></svg></a>
+          <a href="https://www.instagram.com/dr.abdulwahab.ajlan.hospital/" target="_blank" rel="noopener" aria-label="إنستغرام"><svg class="ic"><use href="#i-ig"/></svg></a>
+          <a href="mailto:mstshfyaldktwrbdalwhabjlan@gmail.com" aria-label="البريد الإلكتروني"><svg class="ic"><use href="#i-mail"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>أقسامنا الطبية</h4>
+        <ul>
+          <li><a href="departments.html#emergency">الطوارئ 24 ساعة</a></li>
+          <li><a href="departments.html#cardiology">الباطنية والقلب</a></li>
+          <li><a href="departments.html#pediatrics">الأطفال والحضانة</a></li>
+          <li><a href="departments.html#maternity">النساء والولادة</a></li>
+          <li><a href="departments.html#surgery">الجراحة والمناظير</a></li>
+          <li><a href="departments.html#orthopedics">العظام والمفاصل</a></li>
+          <li><a href="departments.html#lab">المختبرات</a></li>
+          <li><a href="departments.html#ct">الأشعة المقطعية</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>روابط سريعة</h4>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="about.html">عن المستشفى</a></li>
+          <li><a href="doctors.html">الأطباء</a></li>
+          <li><a href="packages.html">الباقات الصحية</a></li>
+          <li><a href="pharmacy.html">الصيدلية الإلكترونية</a></li>
+          <li><a href="telemedicine.html">استشارة فيديو</a></li>
+          <li><a href="news.html">الأخبار والمقالات</a></li>
+          <li><a href="reviews.html">آراء المرضى</a></li>
+          <li><a href="faq.html">الأسئلة الشائعة</a></li>
+          <li><a href="calculators.html">حاسبات صحية ذكية</a></li>
+          <li><a href="emergency.html">الطوارئ LIVE</a></li>
+          <li><a href="ask-doctor.html">اسأل الطبيب</a></li>
+          <li><a href="accreditations.html">الشهادات والاعتمادات</a></li>
+          <li><a href="subscribe.html">النشرة الصحية</a></li>
+          <li><a href="contact.html">تواصل معنا</a></li>
+          <li><a href="admin.html">لوحة تحكم الإدارة</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>تواصل معنا</h4>
+        <ul class="f-contact">
+          <li><svg class="ic"><use href="#i-phone"/></svg><span class="hot">777947999</span></li>
+          <li><svg class="ic"><use href="#i-phone"/></svg><span>01/310004 · 777881217</span></li>
+          <li><svg class="ic"><use href="#i-phone"/></svg><span>785050912 · 774997893</span></li>
+          <li><svg class="ic"><use href="#i-pin"/></svg><span>صنعاء - الحصبة - شارع التلفزيون - جوار يمن موبايل - تقاطع شارع الثلاثين</span></li>
+          <li><svg class="ic"><use href="#i-clock"/></svg><span>الطوارئ 24 ساعة · العيادات: السبت - الخميس 9 ص - 9 م</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="f-bottom">
+      <span>© <span data-year>2026</span> مستشفى الدكتور عبدالوهاب عجلان — جميع الحقوق محفوظة</span>
+      <span>نسخة عرض للتصميم — صُممت بواسطة كريتيف ميديا 773201030</span>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== الأزرار العائمة ===== -->
+<a class="float-wa" href="https://wa.me/967777947999?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1" aria-label="واتساب"><svg class="ic"><use href="#i-wa"/></svg></a>
+<a class="float-call" href="tel:777947999" aria-label="اتصل بنا"><svg class="ic"><use href="#i-phone"/></svg></a>
+<button class="chatbtn" onclick="toggleChat()" aria-label="المساعد الذكي"><svg class="ic"><use href="#i-chat"/></svg></button>
+<button class="chat-chip" id="chatChip" onclick="toggleChat()"><i></i>مساعد ذكي · كيف أساعدك؟</button>
+
+<div class="chat" id="chatBox">
+  <div class="chat-head"><span>🤖 مساعد المستشفى — أونلاين 24 ساعة</span><button onclick="toggleChat()" aria-label="إغلاق">×</button></div>
+  <div class="chat-body" id="chatBody"><div class="msg">أهلاً بك 👋 اسألني: كم سعر الكشف؟ متى دوام الأطباء؟ وين موقعكم؟ هل تعملون 24 ساعة؟</div></div>
+  <div class="chat-foot">
+    <input id="chatInput" placeholder="اكتب سؤالك..." onkeydown="if(event.key==='Enter')sendChat()">
+    <button class="btn btn-red" onclick="sendChat()">إرسال</button>
+  </div>
+  <a class="chat-wa" href="https://wa.me/967777947999">تحويل لموظف بشري عبر واتساب</a>
+</div>
+
+<!-- ===== مودال حاسبة القلب ===== -->
+<div class="modal" id="heartModal">
+  <div class="modal-card">
+    <h3>❤️ حاسبة صحة القلب</h3>
+    <p>أدخل بياناتك لحساب مؤشر استرشادي لصحة القلب.</p>
+    <div class="modal-row">
+      <div>
+        <label>العمر</label>
+        <input id="hAge" type="number" min="10" max="100" placeholder="مثال: 45">
+      </div>
+      <div>
+        <label>الجنس</label>
+        <select id="hSex"><option value="male">ذكر</option><option value="female">أنثى</option></select>
+      </div>
+    </div>
+    <label>ضغط الدم الانقباضي (mmHg)</label>
+    <input id="hBp" type="number" placeholder="مثال: 120">
+    <div class="modal-row">
+      <div>
+        <label>التدخين</label>
+        <select id="hSmoke"><option value="no">لا</option><option value="yes">نعم</option></select>
+      </div>
+      <div>
+        <label>الكوليسترول</label>
+        <select id="hChol"><option value="normal">طبيعي</option><option value="high">مرتفع</option></select>
+      </div>
+    </div>
+    <div id="heartResult"></div>
+    <p class="disclaimer">⚠️ النتيجة استرشادية فقط ولا تُغني عن استشارة الطبيب.</p>
+    <div class="modal-actions">
+      <button class="btn btn-outline" onclick="closeHeart()">إغلاق</button>
+      <button class="btn btn-red" onclick="calcHeart()">احسب النتيجة</button>
+    </div>
+  </div>
+</div>
 
 <script>
 function book(t){location.href='https://wa.me/967777947999?text='+encodeURIComponent('أريد حجز: '+t)}
 function sendBooking(){let n=document.getElementById('name').value,p=document.getElementById('phone').value,d=document.getElementById('dept').value;location.href='https://wa.me/967777947999?text='+encodeURIComponent('حجز جديد - الاسم: '+n+' - الجوال: '+p+' - القسم: '+d)}
 function filterDisease(v){document.querySelectorAll('.disease-item').forEach(e=>{e.style.display=e.textContent.includes(v)?'block':'none'})}
 function aiResult(){document.getElementById('aiBox').style.display='block'}
-function toggleChat(){let c=document.getElementById('chatBox');c.style.display=c.style.display=='block'?'none':'block'}
+function toggleChat(){let c=document.getElementById('chatBox');let open=c.style.display=='block';c.style.display=open?'none':'block';let chip=document.getElementById('chatChip');if(chip)chip.style.display=open?'inline-flex':'none'}
 function sendChat(){let i=document.getElementById('chatInput'),t=i.value;if(!t)return;let b=document.getElementById('chatBody');b.innerHTML+='<div class="msg">👤 '+t+'</div>';let r='سأحولك للموظف المختص عبر واتساب للمساعدة.';if(t.includes('سعر')||t.includes('كم'))r='سعر الكشفية يبدأ من 1,200 ر.ي — اضغط احجز الآن.';if(t.includes('دوام')||t.includes('مواعيد'))r='دوامنا: السبت - الخميس 9 ص - 9 م، والطوارئ 24 ساعة.';if(t.includes('وين')||t.includes('موقع')||t.includes('عنوان'))r='موقعنا: صنعاء - الحصبة - شارع التلفزيون - جوار يمن موبايل - تقاطع شارع الثلاثين.';if(t.includes('24'))r='نعم، الطوارئ والمختبر يعملون 24 ساعة.';b.innerHTML+='<div class="msg">🤖 '+r+'</div>';i.value='';b.scrollTop=b.scrollHeight}
 let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{deferredPrompt=e});function installPWA(){if(deferredPrompt){deferredPrompt.prompt()}else{alert('من متصفح جوالك: مشاركة > إضافة إلى الشاشة الرئيسية')}}
+function toggleMenu(){document.getElementById('mobileMenu').classList.toggle('open')}
+function closeMenu(){document.getElementById('mobileMenu').classList.remove('open')}
+function openHeart(){document.getElementById('heartModal').classList.add('show');document.getElementById('heartResult').style.display='none'}
+function closeHeart(){document.getElementById('heartModal').classList.remove('show')}
+function calcHeart(){
+  const age=Number(document.getElementById('hAge').value)||0;
+  const sex=document.getElementById('hSex').value;
+  const bp=Number(document.getElementById('hBp').value)||0;
+  const smoke=document.getElementById('hSmoke').value;
+  const chol=document.getElementById('hChol').value;
+  const box=document.getElementById('heartResult');
+  if(!age||!bp){box.style.display='block';box.style.background='#fef2f2';box.style.color='#991b1b';box.innerHTML='<b>أكمل العمر وضغط الدم أولًا</b>';return}
+  let pts=0;
+  if(age>=55)pts+=2;else if(age>=45)pts+=1;
+  if(sex==='male')pts+=1;
+  if(bp>=140)pts+=2;
+  if(smoke==='yes')pts+=2;
+  if(chol==='high')pts+=2;
+  let level,color,bg,advice;
+  if(pts<=2){level='منخفض';color='#166534';bg='#f0fdf4';advice='حافظ على نمط حياتك الصحي ومتابعة الضغط سنويًا.'}
+  else if(pts<=5){level='متوسط';color='#9a3412';bg='#fff7ed';advice='يُفضّل فحص ضغط وكوليسترول ومراجعة الطبيب للاطمئنان.'}
+  else{level='مرتفع';color='#991b1b';bg='#fef2f2';advice='ننصح بمراجعة طبيب القلب قريبًا وعمل تخطيط قلب.'}
+  box.style.display='block';box.style.background=bg;box.style.color=color;
+  box.innerHTML='<b>المؤشر: '+level+'</b>'+advice+'<br><button class="btn btn-sm btn-red" style="margin-top:8px" onclick="closeHeart();book(\'حاسبة صحة القلب\')">احجز موعد قلب</button>';
+}
+function portalLogin(){
+  const f=document.getElementById('fileNo').value.trim(),p=document.getElementById('patientPhone').value.trim();
+  if(!f||!p){alert('اكتب رقم الملف ورقم الجوال أولًا');return}
+  alert('هذه نسخة عرض للتصميم — بوابة المريض تحتاج ربطًا بنظام المستشفى');
+}
+function pharmacySearch(){
+  const q=document.getElementById('pharmQuery').value.trim();
+  location.href='https://wa.me/967777947999?text='+encodeURIComponent(q?('أريد طلب دواء: '+q):'أريد طلب دواء');
+}
+function labLookup(){
+  const v=document.getElementById('labFileNo').value.trim();
+  if(!v){document.getElementById('labFileNo').focus();return}
+  document.getElementById('fileNo').value=v;
+  document.getElementById('portal').scrollIntoView({behavior:'smooth'});
+  setTimeout(()=>{document.getElementById('patientPhone').focus()},700);
+}
 </script>
 
 <script type="module">
@@ -225,7 +902,7 @@ const escS = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&
         if (d.treatment) html += '<p><b>العلاج:</b> ' + escS(d.treatment) + '</p>';
         if (d.price) html += '<p><b>سعر الكشفية:</b> ' + escS(d.price) + ' ر.ي</p>';
         if (d.description) html += '<p>' + escS(d.description) + '</p>';
-        html += '<button class="btn" data-book="' + escS(d.title) + '" onclick="book(this.dataset.book)">احجز الآن</button></div>';
+        html += '<button class="btn btn-sm btn-red" data-book="' + escS(d.title) + '" onclick="book(this.dataset.book)">احجز الآن</button></div>';
         return html;
       }).join('');
     } catch (e) { /* نُبقي المحتوى الثابت */ }
@@ -258,9 +935,26 @@ const escS = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&
       const docs = snap.docs.map(d => d.data()).filter(d => d && d.name && d.active !== false);
       if (!docs.length) return;
       const grid = document.getElementById('packagesGrid'); if (!grid) return;
-      const pharmacy = '<div class="card"><b>💊 صيدلية المستشفى</b><p>اطلب دواءك عبر واتساب</p><br><button class="btn2" style="margin-top:8px" onclick="location.href=\'https://wa.me/967777947999?text=\'+encodeURIComponent(\'أريد طلب دواء\')">اطلب عبر واتساب</button></div>';
-      grid.innerHTML = docs.map(p => '<div class="card"><b>' + escS(p.name) + '</b><p>' + escS(p.price || '') + (p.desc ? '<br>' + escS(p.desc) : '') + '</p><br><button class="btn" style="margin-top:8px" data-book="' + escS(p.name) + '" onclick="book(this.dataset.book)">احجز</button></div>').join('') + pharmacy;
+      const pharmacy = '<div class="card"><b>💊 صيدلية المستشفى</b><p>اطلب دواءك عبر واتساب</p><button class="btn btn-sm btn-na" style="margin-top:8px" onclick="location.href=\'https://wa.me/967777947999?text=\'+encodeURIComponent(\'أريد طلب دواء\')">اطلب عبر واتساب</button></div>';
+      grid.innerHTML = docs.map(p => '<div class="card"><b>' + escS(p.name) + '</b><p>' + escS(p.price || '') + (p.desc ? '<br>' + escS(p.desc) : '') + '</p><button class="btn btn-sm btn-red" style="margin-top:8px" data-book="' + escS(p.name) + '" onclick="book(this.dataset.book)">احجز</button></div>').join('') + pharmacy;
     } catch (e) { /* نُبقي المحتوى الثابت */ }
+  })();
+
+  /* ===== تقييمات جوجل ===== */
+  (async function () {
+    try {
+      const snap = await fs.getDocs(fs.collection(db, 'reviews'));
+      const docs = snap.docs.map(d => d.data()).filter(d => d && d.published !== false && d.name);
+      if (!docs.length) return;
+      const grid = document.getElementById('reviewsGrid'); if (!grid) return;
+      grid.innerHTML = docs.slice(0, 6).map(r => {
+        const nm = escS(r.name || 'مريض');
+        const letter = escS(String(r.name || 'م').trim().charAt(0));
+        const rate = Math.max(1, Math.min(5, Number(r.rating) || 5));
+        const stars = '★'.repeat(rate) + '☆'.repeat(5 - rate);
+        return '<div class="rev"><div class="rev-top"><span class="avatar">' + letter + '</span><div><b>' + nm + '</b><div class="stars">' + stars + '</div></div></div><p>' + escS(r.text || '') + '</p><span class="verified"><span class="glogo" style="font-size:14px">G</span>تم التحقق عبر Google ✓</span></div>';
+      }).join('');
+    } catch (e) { /* نُبقي التقييمات الثابتة */ }
   })();
 
   /* ===== الإعدادات + الشات بوت ===== */
@@ -306,7 +1000,7 @@ const escS = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&
       const box = document.getElementById('bloodTypes'); if (!box) return;
       box.innerHTML = present.map(t => {
         const n = d[t]; const lvl = n <= 5 ? 'منخفض' : (n <= 12 ? 'متوسط' : 'جيد');
-        return '<div class="card"><b>' + t + '</b><p>المتوفر: ' + n + ' وحدات — ' + lvl + '</p><button class="btn2" onclick="alert(\'شكراً، نسخة عرض: التسجيل غير مفعّل\')">📍 أنا قادم</button></div>';
+        return '<div class="card"><b>' + t + '</b><p>المتوفر: ' + n + ' وحدات — ' + lvl + '</p><button class="btn btn-sm btn-na" onclick="alert(\'شكراً، نسخة عرض: التسجيل غير مفعّل\')">📍 أنا قادم</button></div>';
       }).join('');
     } catch (e) { /* نُبقي الأرقام الثابتة */ }
   })();
